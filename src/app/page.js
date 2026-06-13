@@ -567,10 +567,10 @@ export default function HomePage() {
       <main className="relative z-10" suppressHydrationWarning>
 
         {/* ══════════════════════ HERO ═════════════════════════ */}
-        <section className="min-h-[90vh] flex flex-col items-center justify-start px-6 pt-[18vh] pb-16">
+        <section className="min-h-[90vh] flex flex-col items-center justify-start px-4 sm:px-6 pt-[14vh] sm:pt-[18vh] pb-16">
           <div className="flex flex-col items-center text-center max-w-5xl w-full">
 
-            <div className="status-chip mb-24 fade-up">
+            <div className="status-chip mb-10 sm:mb-24 fade-up">
               <span className="relative flex h-2 w-2">
                 <span className="ping-dot absolute inline-flex h-full w-full rounded-full bg-[#FF6B00] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FF6B00]" />
@@ -582,7 +582,7 @@ export default function HomePage() {
 
             <h1
               className="font-extrabold text-[#1A1A1A] mb-10 leading-[1.06] tracking-tight relative"
-              style={{ fontSize: 'clamp(40px, 6vw, 72px)' }}
+              style={{ fontSize: 'clamp(32px, 6vw, 72px)' }}
             >
               {/* Invisible placeholder for layout */}
               <div className="invisible pointer-events-none" aria-hidden="true">
@@ -622,14 +622,14 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="w-full flex justify-center pb-24 px-6">
+        <section className="w-full flex justify-center pb-24 px-2 sm:px-6">
           <ProductVideoScroll />
         </section>
 
         {/* ══════════════════ PIPELINE SECTION ═════════════════ */}
         <section
           ref={pipelineSectionRef}
-          className="relative py-28 px-6 md:px-20"
+          className="relative py-16 sm:py-28 px-4 sm:px-6 md:px-20"
           style={{ background: '#FAF9F6' }}
         >
           {/* Section header */}
@@ -798,9 +798,9 @@ export default function HomePage() {
 
         {/* ══════════════════════ CTA BAND ═════════════════════ */}
         <section className="py-24 px-6 text-center">
-          <div className="glass-card rounded-3xl max-w-3xl mx-auto py-16 px-8">
+          <div className="glass-card rounded-3xl max-w-3xl mx-auto py-12 sm:py-16 px-5 sm:px-8">
             <p className="label-caps text-[#FF6B00] mb-4">Ready to Deploy?</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-[#1A1A1A] mb-6">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#1A1A1A] mb-6">
               Deploy AI-Powered CCTV Surveillance on Your Existing Cameras Today
             </h2>
             <p className="text-[#5a4136] leading-relaxed mb-8 max-w-xl mx-auto">

@@ -5,8 +5,8 @@ import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { LiquidButton } from "@/components/ui/liquid-glass-button"
 import { cn } from "@/lib/utils"
-import { useRef, useState } from "react"
-import { motion } from "framer-motion"
+import { useRef, useState, useEffect } from "react"
+import { motion, AnimatePresence } from "framer-motion"
 
 const navLinks = [
   { href: "/", label: "Home", exact: true },
@@ -21,6 +21,22 @@ export default function Navbar() {
   const navRef = useRef<HTMLDivElement>(null)
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
   const [isHovered, setIsHovered] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
+
+  // Close mobile menu on route change
+  useEffect(() => {
+    setMobileOpen(false)
+  }, [pathname])
+
+  // Prevent body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = "hidden"
+    } else {
+      document.body.style.overflow = ""
+    }
+    return () => { document.body.style.overflow = "" }
+  }, [mobileOpen])
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!navRef.current) return
@@ -48,34 +64,35 @@ export default function Navbar() {
             alt="OneKByte Labs Logo"
             width={120}
             height={120}
-            className="object-contain w-auto h-20 sm:h-24 drop-shadow-md relative z-10 -translate-x-2 sm:-translate-x-3"
+            className="object-contain w-auto h-16 sm:h-20 md:h-24 drop-shadow-md relative z-10 -translate-x-2 sm:-translate-x-3"
             priority
           />
-          <div className="flex flex-col items-center -mt-4 sm:-mt-5 relative z-20">
+          <div className="flex flex-col items-center -mt-3 sm:-mt-4 md:-mt-5 relative z-20">
             <span
-              className="font-bold text-[18px] sm:text-[22px] tracking-[0.15em] leading-[0.8] bg-gradient-to-r from-slate-600 via-slate-400 to-slate-800 bg-clip-text text-transparent filter drop-shadow-[0_1px_1px_rgba(0,0,0,0.3)]"
+              className="font-bold text-[15px] sm:text-[18px] md:text-[22px] tracking-[0.15em] leading-[0.8] bg-gradient-to-r from-slate-600 via-slate-400 to-slate-800 bg-clip-text text-transparent filter drop-shadow-[0_1px_1px_rgba(0,0,0,0.3)]"
             >
               ONEKBYTE
             </span>
             <div className="flex items-center gap-2 mt-1.5 opacity-90">
-              <div className="w-6 sm:w-8 h-[1px] bg-gradient-to-r from-transparent to-gray-500"></div>
-              <span className="text-[#FF6B00] font-bold text-[11px] sm:text-[13px] tracking-[0.3em] leading-none uppercase drop-shadow-sm">
+              <div className="w-5 sm:w-6 md:w-8 h-[1px] bg-gradient-to-r from-transparent to-gray-500"></div>
+              <span className="text-[#FF6B00] font-bold text-[9px] sm:text-[11px] md:text-[13px] tracking-[0.3em] leading-none uppercase drop-shadow-sm">
                 LABS
               </span>
-              <div className="w-6 sm:w-8 h-[1px] bg-gradient-to-l from-transparent to-gray-500"></div>
+              <div className="w-5 sm:w-6 md:w-8 h-[1px] bg-gradient-to-l from-transparent to-gray-500"></div>
             </div>
           </div>
         </Link>
       </div>
 
-      <header className="fixed top-0 left-0 w-full z-50 flex items-center justify-center px-6 py-6 sm:px-10 sm:py-8 pointer-events-none">
-        {/* ── Centered Capsule Navigation with Liquid Glass Effects ─────────────────── */}
+      <header className="fixed top-0 left-0 w-full z-50 flex items-center justify-center px-4 py-4 sm:px-6 sm:py-6 md:px-10 md:py-8 pointer-events-none">
+
+        {/* ── Desktop Capsule Navigation ────────────────────── */}
         <nav
           ref={navRef}
           onMouseMove={handleMouseMove}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
-          className="liquid-glass-nav rounded-full flex items-center gap-1.5 px-5 py-3 sm:px-6 sm:py-3.5 pointer-events-auto overflow-hidden group select-none"
+          className="liquid-glass-nav rounded-full items-center gap-1.5 px-4 py-2.5 sm:px-6 sm:py-3.5 pointer-events-auto overflow-hidden group select-none hidden md:flex"
         >
           {/* Shifting background ambient glare shimmer */}
           <div className="shimmer-glare rounded-full" />
@@ -111,7 +128,7 @@ export default function Navbar() {
                   key={href}
                   href={href}
                   className={cn(
-                    "relative flex flex-col items-center px-5 py-2.5 rounded-full text-[13.5px] sm:text-[14px] font-semibold tracking-wide transition-colors duration-300",
+                    "relative flex flex-col items-center px-4 py-2.5 rounded-full text-[13.5px] font-semibold tracking-wide transition-colors duration-300",
                     isActive
                       ? "text-[#FF6B00]"
                       : "text-[#5a4136] hover:text-[#FF6B00]"
@@ -148,7 +165,7 @@ export default function Navbar() {
                 size="default"
                 variant="default"
                 className={cn(
-                  "rounded-full px-6 py-2.5 text-[13px] font-bold tracking-wide shadow-[0_2px_8px_rgba(255,107,0,0.04)]",
+                  "rounded-full px-5 py-2.5 text-[13px] font-bold tracking-wide shadow-[0_2px_8px_rgba(255,107,0,0.04)]",
                   "text-[#FF6B00] border border-[#FF6B00]/30 hover:scale-105 transition-transform duration-300",
                   "hover:text-[#a04100] hover:border-[#FF6B00]/60"
                 )}
@@ -159,6 +176,28 @@ export default function Navbar() {
             </Link>
           </div>
         </nav>
+
+        {/* ── Mobile Hamburger Button ───────────────────────── */}
+        <button
+          onClick={() => setMobileOpen((v) => !v)}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          className="md:hidden pointer-events-auto ml-auto fixed top-4 right-4 z-[60] w-11 h-11 rounded-full liquid-glass-nav flex items-center justify-center"
+        >
+          <span className="flex flex-col gap-[5px] items-center justify-center w-5">
+            <span
+              className="block w-5 h-[2px] bg-[#1A1A1A] rounded-full transition-all duration-300 origin-center"
+              style={mobileOpen ? { transform: "rotate(45deg) translateY(3.5px)" } : {}}
+            />
+            <span
+              className="block w-5 h-[2px] bg-[#1A1A1A] rounded-full transition-all duration-300"
+              style={mobileOpen ? { opacity: 0, transform: "scaleX(0)" } : {}}
+            />
+            <span
+              className="block w-5 h-[2px] bg-[#1A1A1A] rounded-full transition-all duration-300 origin-center"
+              style={mobileOpen ? { transform: "rotate(-45deg) translateY(-3.5px)" } : {}}
+            />
+          </span>
+        </button>
 
         {/* SVG Liquid Refraction Filter */}
         <svg className="hidden" aria-hidden="true">
@@ -193,7 +232,101 @@ export default function Navbar() {
           </defs>
         </svg>
       </header>
+
+      {/* ── Mobile Full-screen Menu Overlay ───────────────────── */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            key="mobile-menu"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="fixed inset-0 z-[55] md:hidden flex flex-col"
+            style={{
+              background: "rgba(250, 249, 246, 0.96)",
+              backdropFilter: "blur(28px)",
+              WebkitBackdropFilter: "blur(28px)",
+            }}
+          >
+            {/* Logo inside overlay */}
+            <div className="flex flex-col items-center pt-20 pb-8">
+              <Link href="/" className="flex flex-col items-center" onClick={() => setMobileOpen(false)}>
+                <Image
+                  src="/logo-transparent.png"
+                  alt="OneKByte Labs Logo"
+                  width={100}
+                  height={100}
+                  className="object-contain w-auto h-20 drop-shadow-md"
+                  priority
+                />
+                <div className="flex flex-col items-center -mt-3">
+                  <span className="font-bold text-[18px] tracking-[0.15em] leading-[0.8] bg-gradient-to-r from-slate-600 via-slate-400 to-slate-800 bg-clip-text text-transparent">
+                    ONEKBYTE
+                  </span>
+                  <div className="flex items-center gap-2 mt-1.5 opacity-90">
+                    <div className="w-6 h-[1px] bg-gradient-to-r from-transparent to-gray-500"></div>
+                    <span className="text-[#FF6B00] font-bold text-[11px] tracking-[0.3em] leading-none uppercase">LABS</span>
+                    <div className="w-6 h-[1px] bg-gradient-to-l from-transparent to-gray-500"></div>
+                  </div>
+                </div>
+              </Link>
+            </div>
+
+            {/* Nav Links */}
+            <nav className="flex flex-col items-center gap-2 flex-1 px-6">
+              {navLinks.map(({ href, label, exact }, i) => {
+                const isActive = exact ? pathname === href : pathname.startsWith(href)
+                return (
+                  <motion.div
+                    key={href}
+                    initial={{ opacity: 0, x: -16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.05 + i * 0.06, duration: 0.22, ease: "easeOut" }}
+                    className="w-full"
+                  >
+                    <Link
+                      href={href}
+                      onClick={() => setMobileOpen(false)}
+                      className={cn(
+                        "flex items-center justify-between w-full px-6 py-4 rounded-2xl text-lg font-semibold transition-all duration-200",
+                        isActive
+                          ? "bg-[rgba(255,107,0,0.08)] text-[#FF6B00] border border-[rgba(255,107,0,0.18)]"
+                          : "text-[#1A1A1A] hover:bg-[rgba(255,107,0,0.06)] hover:text-[#FF6B00]"
+                      )}
+                    >
+                      <span>{label}</span>
+                      {isActive && (
+                        <span className="w-2 h-2 rounded-full bg-[#FF6B00] shadow-[0_0_8px_#FF6B00]" />
+                      )}
+                    </Link>
+                  </motion.div>
+                )
+              })}
+
+              <motion.div
+                initial={{ opacity: 0, x: -16 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.23, duration: 0.22, ease: "easeOut" }}
+                className="w-full mt-4"
+              >
+                <Link
+                  href="/contact"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-center w-full px-6 py-4 rounded-2xl bg-[#FF6B00] text-white font-bold text-lg tracking-wide hover:bg-[#a04100] transition-colors duration-200"
+                >
+                  Get in Touch
+                </Link>
+              </motion.div>
+            </nav>
+
+            {/* Footer note */}
+            <p className="text-center text-xs text-[#5a4136]/50 pb-8 px-6 font-medium">
+              © {new Date().getFullYear()} OneKByte Labs PVT LTD
+            </p>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   )
 }
-

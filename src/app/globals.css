@@ -279,3 +279,24 @@ body {
   animation: terminal-blink 1.4s ease-in-out infinite;
 }
 
+/* ─── Mobile-safety global rules ─────────────────────────── */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+img {
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  button, a, [role="button"] {
+    touch-action: manipulation;
+  }
+  [data-pipeline-card-box] {
+    max-width: 100% !important;
+  }
+  video {
+    max-width: 100%;
+  }
+}

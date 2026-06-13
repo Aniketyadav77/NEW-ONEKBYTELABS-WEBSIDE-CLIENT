@@ -64,7 +64,7 @@ export default function DetailTemplate({ sector }) {
       <main style={{ background: T.canvas }}>
 
         {/* Breadcrumb + Back */}
-        <div style={{ paddingTop: 100, paddingBottom: 0, paddingLeft: 24, paddingRight: 24, maxWidth: 1248, margin: '0 auto' }}>
+        <div style={{ paddingTop: 80, paddingBottom: 0, paddingLeft: 16, paddingRight: 16, maxWidth: 1248, margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
             <Link href="/solutions" style={{
               display: 'inline-flex', alignItems: 'center', gap: 6,
@@ -110,7 +110,7 @@ export default function DetailTemplate({ sector }) {
             filter: 'blur(80px)',
           }} />
 
-          <div style={{ maxWidth: 1200, margin: '0 auto', width: '100%', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 64, alignItems: 'center', position: 'relative', zIndex: 1 }}>
+          <div style={{ maxWidth: 1200, margin: '0 auto', width: '100%', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 480px), 1fr))', gap: 40, alignItems: 'center', position: 'relative', zIndex: 1 }}>
 
             {/* LEFT */}
             <div>
@@ -166,7 +166,7 @@ export default function DetailTemplate({ sector }) {
               </div>
 
               {/* Trust row */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20 }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
                 {['No new cameras required', 'Same-day deployment', 'On-premises processing'].map((t) => (
                   <span key={t} style={{ fontSize: 12, fontWeight: 600, color: T.mutedMid, display: 'flex', alignItems: 'center', gap: 6, fontFamily: 'Geist, monospace', letterSpacing: '0.03em' }}>
                     <span style={{ color: T.orange, fontWeight: 800 }}>✓</span> {t}
@@ -190,7 +190,7 @@ export default function DetailTemplate({ sector }) {
                   <img
                     src={sector.heroImage}
                     alt={`${sector.name} — OnekBytes solution`}
-                    style={{ width: '100%', height: 420, objectFit: 'cover', display: 'block' }}
+                    style={{ width: '100%', height: 'auto', minHeight: 240, maxHeight: 420, objectFit: 'cover', display: 'block' }}
                   />
                   {/* Glass overlay panel — dark, same as before */}
                   <div style={{
@@ -251,7 +251,7 @@ export default function DetailTemplate({ sector }) {
               From your camera to real-time intelligence in four steps.
             </h2>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 20, marginBottom: 36 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: 20, marginBottom: 36 }}>
               {sector.steps.map((step) => (
                 <div key={step.num} style={{
                   background: '#FAF9F6',
@@ -306,7 +306,7 @@ export default function DetailTemplate({ sector }) {
             <h2 style={{ fontSize: 'clamp(22px, 2.8vw, 34px)', fontWeight: 700, color: T.charcoal, textAlign: 'center', margin: '0 0 52px 0' }}>
               Every capability OnekBytes delivers for {sector.name}.
             </h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 22 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 22 }}>
               {sector.features.map((feat) => <FeatureCard key={feat.title} feat={feat} />)}
             </div>
           </div>

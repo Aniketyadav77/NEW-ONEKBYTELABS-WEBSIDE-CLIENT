@@ -452,7 +452,7 @@ export default function SolutionsPage() {
 
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(360px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))',
             gap: 32,
           }}>
             {sectors.map((s) => <SectorCard key={s.id} sector={s} />)}
@@ -523,7 +523,7 @@ export default function SolutionsPage() {
           <div style={{
             maxWidth: 740, margin: '0 auto',
             background: NEU.bg,
-            borderRadius: 32, padding: '60px 48px',
+            borderRadius: 32, padding: 'clamp(32px, 5vw, 60px) clamp(20px, 6vw, 48px)',
             textAlign: 'center',
             boxShadow: NEU.raised,
           }}>

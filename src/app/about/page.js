@@ -16,7 +16,7 @@ export const metadata = {
 export default function AboutPage() {
   return (
     <>
-      <main className="relative z-10 pt-32 pb-16 px-6">
+      <main className="relative z-10 pt-24 pb-16 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
 
           {/* ── Page Header ─────────────────────────────── */}
@@ -136,11 +136,11 @@ export default function AboutPage() {
             </div>
 
             {/* Neumorphic Card */}
-            <div className="relative bg-[#FAFAFA] rounded-3xl p-8 md:p-12 shadow-[8px_8px_16px_#e1e1e1,-8px_-8px_16px_#ffffff] border border-[#F2F0EA] overflow-hidden">
+            <div className="relative bg-[#FAFAFA] rounded-3xl p-5 sm:p-8 md:p-12 shadow-[8px_8px_16px_#e1e1e1,-8px_-8px_16px_#ffffff] border border-[#F2F0EA] overflow-hidden">
               {/* Left Orange Accent Line */}
               <div className="absolute top-8 left-0 bottom-8 w-[6px] bg-[#FF6B00] rounded-r-lg shadow-[0_0_12px_rgba(255,107,0,0.4)]"></div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center pl-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 items-center pl-4">
                 {/* Content Side */}
                 <div>
                   <h3 className="text-2xl font-bold text-[#0B0F19] mb-4">OneKByte Edge Gateway</h3>
@@ -194,11 +194,11 @@ export default function AboutPage() {
               BLOCK 3: OUR STORY (ENGINEERED IN THE HEART OF INDIA)
           ══════════════════════════════════════════════════════ */}
           <section className="mb-24">
-            <div className="relative bg-[#FAFAFA] rounded-3xl p-8 md:p-12 shadow-[8px_8px_16px_#e1e1e1,-8px_-8px_16px_#ffffff] border border-[#F2F0EA] overflow-hidden">
+            <div className="relative bg-[#FAFAFA] rounded-3xl p-5 sm:p-8 md:p-12 shadow-[8px_8px_16px_#e1e1e1,-8px_-8px_16px_#ffffff] border border-[#F2F0EA] overflow-hidden">
               {/* Light Grid Overlay */}
               <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.03)_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none"></div>
               
-              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
               
               {/* Left Column — Content & Stats (7 cols) */}
               <div className="lg:col-span-7 flex flex-col gap-8">
@@ -232,7 +232,7 @@ export default function AboutPage() {
 
               {/* Right Column — Dossier Terminal Card (5 cols) -> Now an iMac Monitor */}
               <div className="lg:col-span-5 flex justify-center lg:justify-end items-center">
-                <div className="relative w-full max-w-[420px] flex flex-col items-center">
+                <div className="relative w-full max-w-[320px] sm:max-w-[380px] lg:max-w-[420px] flex flex-col items-center">
                   
                   {/* iMac Body */}
                   <div className="w-full transform-gpu flex flex-col" style={{ borderRadius: '16px', boxShadow: '0 24px 48px rgba(100,110,120,0.18), 0 8px 16px rgba(100,110,120,0.08), 0 0 0 1px rgba(180,185,190,0.40), 0 1px 0 rgba(0,0,0,0.05)', overflow: 'hidden' }}>
