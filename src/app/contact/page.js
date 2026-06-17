@@ -27,7 +27,7 @@ const officeDetails = [
       </svg>
     ),
     label: 'Email',
-    value: 'hello@onekbyte.ai',
+    value: 'info@onekbytelabs.com',
   },
   {
     icon: (
