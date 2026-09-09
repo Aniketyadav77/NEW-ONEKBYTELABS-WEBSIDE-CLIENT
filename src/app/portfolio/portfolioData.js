@@ -66,7 +66,7 @@ export const industries = [
         status: 'live',
         image: '/DEMO_IMAGES/logistics4.webp',
         desc: 'Drone and ground-robot inspection intelligence delivered as GPS-mapped reports within two hours.',
-        href: 'https://www.360labs.ai/product/geolink',
+        href: '/portfolio/location-intelligence-platform',
       },
     ],
   },
