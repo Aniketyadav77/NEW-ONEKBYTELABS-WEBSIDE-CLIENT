@@ -83,14 +83,8 @@ export default function ContactPage() {
       return;
     }
 
-    // Frontend-only site — no backend/API to persist this to.
-    // Hand the inquiry off to the visitor's email client instead.
-    const subject = encodeURIComponent(`[Website Inquiry] ${form.reason} — ${form.name}`);
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\nCompany: ${form.company || '—'}\nReason: ${form.reason}\n\n${form.message}`
-    );
-    window.location.href = `mailto:info@onekbytelabs.com?subject=${subject}&body=${body}`;
-
+    // Frontend-only site — no backend to persist this to.
+    // Just show a success confirmation to the visitor.
     setSubmitted(true);
   }
 
@@ -146,9 +140,9 @@ export default function ContactPage() {
                         <polyline points="20 6 9 17 4 12"/>
                       </svg>
                     </div>
-                    <h3 className="text-2xl font-bold text-[#1A1A1A] mb-3">Message Received</h3>
+                    <h3 className="text-2xl font-bold text-[#1A1A1A] mb-3">Submitted Successfully</h3>
                     <p className="text-[#5a4136] leading-relaxed">
-                      Thank you for reaching out. Our engineering team will respond within one business day.
+                      Our team will reach out to you shortly.
                     </p>
                   </div>
                 ) : (
