@@ -10,8 +10,8 @@ import { motion, AnimatePresence } from "framer-motion"
 
 const navLinks = [
   { href: "/", label: "Home", exact: true },
-  { href: "/about", label: "About", exact: true },
-  { href: "/solutions", label: "Our Solutions", exact: false },
+  { href: "/portfolio", label: "Portfolio", exact: true },
+  { href: "/team", label: "Team", exact: true },
 ] as const
 
 export default function Navbar() {

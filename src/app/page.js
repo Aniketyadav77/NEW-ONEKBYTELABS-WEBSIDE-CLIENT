@@ -2,12 +2,18 @@
 
 import { useRef, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ProductVideoScroll } from '@/components/blocks/ProductVideoScroll';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+const demoImages = [
+  '/DEMO_IMAGES/DEMO-IMAGE1.png',
+  '/DEMO_IMAGES/DEMO-IMAGE3.png',
+  '/DEMO_IMAGES/DEMO-IMAGE4.webp',
+  '/DEMO_IMAGES/DEMO-IMAGES5.webp',
+];
 
 /*
   Performance globals:
@@ -157,7 +163,6 @@ function MonitorCard({ node }) {
             willChange: 'transform',
           }}
         >
-          {/* ─── COLORED BEZEL & SCREEN AREA ─── */}
           <div
             className="w-full flex flex-col"
             style={{
@@ -425,11 +430,16 @@ export default function HomePage() {
   const pipelineSectionRef = useRef(null);
   const cardsWrapperRef    = useRef(null);
   const drawPathRef        = useRef(null);
+  const scrollSectionRef   = useRef(null);
+  const firstHeadingRef    = useRef(null);
+  const secondHeadingRef   = useRef(null);
+  const portfolioImageRef  = useRef(null);
   const [svgData, setSvgData] = useState(null);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   // Hero typing animation state
-  const fullText1 = "Engineering the Future of ";
-  const fullText2 = "AI Surveillance & Smart Cameras";
+  const fullText1 = "India's first AI‑native ";
+  const fullText2 = "Product Studio & AI Engineering Lab";
   const [heroText1, setHeroText1] = useState('');
   const [heroText2, setHeroText2] = useState('');
   const [showLine, setShowLine] = useState(false);
@@ -562,6 +572,76 @@ export default function HomePage() {
     { scope: pipelineSectionRef, dependencies: [svgData] }
   );
 
+  /* ─── Heading transition animation on scroll ─── */
+  useGSAP(
+    () => {
+      const firstHeading = firstHeadingRef.current;
+      const secondHeading = secondHeadingRef.current;
+      if (!firstHeading || !secondHeading) return;
+
+      // First heading: scroll up and fade out
+      gsap.to(firstHeading, {
+        opacity: 0,
+        y: -100,
+        scrollTrigger: {
+          trigger: firstHeading,
+          start: 'center center',
+          end: 'bottom center',
+          scrub: 1.5,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      // Second heading: scroll in and fade in
+      gsap.fromTo(
+        secondHeading,
+        { opacity: 0, y: 100 },
+        {
+          opacity: 1,
+          y: 0,
+          scrollTrigger: {
+            trigger: secondHeading,
+            start: 'top center',
+            end: 'center center',
+            scrub: 1.5,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
+    },
+    { dependencies: [] }
+  );
+
+  /* ─── Portfolio Image Carousel Animation ─── */
+  useEffect(() => {
+    if (!portfolioImageRef.current) return;
+
+    let imageIndex = 0;
+
+    const rotateImages = () => {
+      const nextImageIndex = (imageIndex + 1) % demoImages.length;
+
+      gsap.to(portfolioImageRef.current, {
+        opacity: 0,
+        duration: 0.2,
+        onComplete: () => {
+          imageIndex = nextImageIndex;
+          setCurrentImageIndex(nextImageIndex);
+          gsap.to(portfolioImageRef.current, {
+            opacity: 1,
+            duration: 0.3,
+            ease: 'power2.out',
+          });
+        },
+      });
+    };
+
+    const interval = setInterval(rotateImages, 2000);
+    gsap.set(portfolioImageRef.current, { opacity: 1 });
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <>
       <main className="relative z-10" suppressHydrationWarning>
@@ -586,10 +666,10 @@ export default function HomePage() {
             >
               {/* Invisible placeholder for layout */}
               <div className="invisible pointer-events-none" aria-hidden="true">
-                Engineering the Future of{' '}
+                India's first AI‑native{' '}
                 <br className="hidden md:block" />
                 <span className="text-[#FF6B00] relative inline-block">
-                  AI Surveillance & Smart Cameras
+                  Product Studio & AI Engineering Lab
                 </span>
               </div>
               
@@ -622,8 +702,168 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="w-full flex justify-center pb-24 px-2 sm:px-6">
-          <ProductVideoScroll />
+        {/* ══════════════════ PARTNERS & AFFILIATES SECTION ═════════════════ */}
+        <section className="w-full py-20 px-4 sm:px-6" style={{ background: '#FAF9F6' }}>
+          <style>{`
+            @keyframes scroll-logos {
+              0% {
+                transform: translateX(0);
+              }
+              100% {
+                transform: translateX(-50%);
+              }
+            }
+            
+            .logos-scroll-container {
+              overflow: hidden;
+              position: relative;
+            }
+            
+            .logos-scroll-container::before {
+              content: '';
+              position: absolute;
+              left: 0;
+              top: 0;
+              bottom: 0;
+              width: 100px;
+              background: linear-gradient(90deg, rgba(250, 249, 246, 1) 0%, rgba(250, 249, 246, 0) 100%);
+              z-index: 10;
+            }
+            
+            .logos-scroll-container::after {
+              content: '';
+              position: absolute;
+              right: 0;
+              top: 0;
+              bottom: 0;
+              width: 100px;
+              background: linear-gradient(90deg, rgba(250, 249, 246, 0) 0%, rgba(250, 249, 246, 1) 100%);
+              z-index: 10;
+            }
+            
+            .logos-scroll-wrapper {
+              display: flex;
+              animation: scroll-logos 15s linear infinite;
+              gap: 2rem;
+              perspective: 1000px;
+            }
+            
+            .logo-item {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              flex-shrink: 0;
+              width: 120px;
+              height: 120px;
+              filter: grayscale(100%);
+              transition: filter 0.3s ease;
+              cursor: pointer;
+              transform-style: preserve-3d;
+            }
+            
+            .logo-item:hover {
+              filter: grayscale(0%);
+            }
+            
+            .logo-item img {
+              max-width: 100%;
+              max-height: 100%;
+              object-fit: contain;
+            }
+          `}</style>
+          
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center mb-16">
+              <p className="text-sm md:text-base text-[#5a4136]/60 font-medium tracking-wide">
+                Who are backing us
+              </p>
+            </div>
+            
+            <div className="logos-scroll-container">
+              <div className="logos-scroll-wrapper">
+                {/* NVIDIA Logo */}
+                <div className="logo-item">
+                  <img src="/NVEDIA LOGO.png" alt="NVIDIA" />
+                </div>
+                
+                {/* India 2047 Logo */}
+                <div className="logo-item">
+                  <img src="/INDIA2047-LOGO-NEW.png" alt="India 2047" />
+                </div>
+                
+                {/* IIT Roorkee Logo */}
+                <div className="logo-item">
+                  <img src="/IITROORKE-LOGO.png" alt="IIT Roorkee" />
+                </div>
+                
+                {/* DPIIT Logo */}
+                <div className="logo-item">
+                  <img src="/DPIIT-LOGO.png" alt="DPIIT" />
+                </div>
+                
+                {/* DSH Ventures Logo */}
+                <div className="logo-item">
+                  <img src="/DSH-VENTURS LOGO.png" alt="DSH Ventures" />
+                </div>
+                
+                {/* MITS Gwalior Logo */}
+                <div className="logo-item">
+                  <img src="/MITSGWALIOR-LOGO.png" alt="MITS Gwalior" />
+                </div>
+                
+                {/* Razorpay Logo */}
+                <div className="logo-item">
+                  <img src="/RAZORPAY-LOGO.png" alt="Razorpay" />
+                </div>
+                
+                {/* Sarvam Logo */}
+                <div className="logo-item">
+                  <img src="/SARVAM-LOGO.png" alt="Sarvam" />
+                </div>
+
+                {/* Duplicate logos for seamless loop */}
+                {/* NVIDIA Logo */}
+                <div className="logo-item">
+                  <img src="/NVEDIA LOGO.png" alt="NVIDIA" />
+                </div>
+                
+                {/* India 2047 Logo */}
+                <div className="logo-item">
+                  <img src="/INDIA2047-LOGO-NEW.png" alt="India 2047" />
+                </div>
+                
+                {/* IIT Roorkee Logo */}
+                <div className="logo-item">
+                  <img src="/IITROORKE-LOGO.png" alt="IIT Roorkee" />
+                </div>
+                
+                {/* DPIIT Logo */}
+                <div className="logo-item">
+                  <img src="/DPIIT-LOGO.png" alt="DPIIT" />
+                </div>
+                
+                {/* DSH Ventures Logo */}
+                <div className="logo-item">
+                  <img src="/DSH-VENTURS LOGO.png" alt="DSH Ventures" />
+                </div>
+                
+                {/* MITS Gwalior Logo */}
+                <div className="logo-item">
+                  <img src="/MITSGWALIOR-LOGO.png" alt="MITS Gwalior" />
+                </div>
+                
+                {/* Razorpay Logo */}
+                <div className="logo-item">
+                  <img src="/RAZORPAY-LOGO.png" alt="Razorpay" />
+                </div>
+                
+                {/* Sarvam Logo */}
+                <div className="logo-item">
+                  <img src="/SARVAM-LOGO.png" alt="Sarvam" />
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* ══════════════════ PIPELINE SECTION ═════════════════ */}
@@ -633,15 +873,10 @@ export default function HomePage() {
           style={{ background: '#FAF9F6' }}
         >
           {/* Section header */}
-          <div className="relative z-10 text-center mb-24">
-            <p className="label-caps text-[#FF6B00] mb-3">System Architecture</p>
-            <h2 className="text-4xl md:text-5xl font-bold text-[#1A1A1A] tracking-tight">
-              HOW OUR PIPELINE WORKS
+          <div className="relative z-10 text-center mb-24" ref={firstHeadingRef}>
+            <h2 className="text-3xl md:text-4xl font-normal text-[#1A1A1A] tracking-normal leading-relaxed" style={{ fontFamily: 'Georgia, serif', letterSpacing: '0.02em' }}>
+              A group of young, AI-native<br className="hidden md:block" />engineers and researchers
             </h2>
-            <p className="mt-4 text-[#5a4136]/70 max-w-xl mx-auto text-sm leading-relaxed">
-              From raw camera feed to real-time AI inference — every signal travels a
-              hardened, low-latency optical backbone.
-            </p>
           </div>
 
           {/* Wrapper: SVG backdrop + card stack */}
@@ -760,10 +995,104 @@ export default function HomePage() {
             </svg>
 
             {/* ══ Module Cards ═══════════════════════════════════ */}
-            <div className="relative z-10 flex flex-col gap-20 py-4">
-              {pipelineNodes.map((node) => (
-                <PipelineCard key={node.id} node={node} />
-              ))}
+            {/* Cards removed */}
+          </div>
+        </section>
+
+        {/* ══════════════════ SMOOTH SCROLL SECTION ═════════════════ */}
+        <section ref={scrollSectionRef} className="w-full py-48 px-4 sm:px-6" style={{ background: '#FAF9F6' }}>
+          <div className="max-w-7xl mx-auto text-center" ref={secondHeadingRef}>
+            <h2 className="text-3xl md:text-4xl font-normal text-[#1A1A1A] tracking-normal leading-relaxed" style={{ fontFamily: 'Georgia, serif', letterSpacing: '0.02em' }}>
+              We help legacy enterprises<br className="hidden md:block" />become AI‑native
+            </h2>
+          </div>
+        </section>
+
+        {/* ══════════════════════ PORTFOLIO & RESEARCH SECTION ═════════════════ */}
+        <section className="w-full py-24 px-4 sm:px-6" style={{ background: '#FAF9F6' }}>
+          <div className="max-w-7xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {/* Portfolio Card */}
+              <Link
+                href="/portfolio"
+                className="relative w-full rounded-3xl p-8 overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-xl block"
+                style={{
+                  boxShadow: '12px 12px 24px rgba(163,177,198,0.35), -12px -12px 24px rgba(255,255,255,0.8)',
+                  border: '1px solid rgba(255,255,255,0.4)',
+                  background: 'linear-gradient(135deg, #FAF9F6 0%, #F5F4EE 100%)',
+                }}
+              >
+                <div className="flex justify-between items-start mb-12">
+                  <div>
+                    <p className="text-xs font-semibold text-[#5a4136]/60 tracking-widest uppercase mb-2">Client Portfolio</p>
+                    <h3 className="text-4xl md:text-5xl font-bold text-[#1A1A1A]">Portfolio</h3>
+                  </div>
+                  <div className="w-12 h-12 rounded-full border-2 border-[#1A1A1A]/20 flex items-center justify-center group-hover:border-[#FF6B00] transition-colors">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#1A1A1A] group-hover:text-[#FF6B00] transition-colors">
+                      <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                  </div>
+                </div>
+                
+                <p className="text-[#5a4136]/70 text-base leading-relaxed mb-8">
+                  Discover the products and platforms we've built across the sectors.
+                </p>
+                
+                <div className="w-full h-80 rounded-2xl overflow-hidden" style={{
+                  boxShadow: 'inset 0 2px 8px rgba(0,0,0,0.05)',
+                  background: '#ffffff',
+                }}>
+                  <img
+                    ref={portfolioImageRef}
+                    src={demoImages[currentImageIndex]}
+                    alt="Portfolio Demo"
+                    className="w-full h-full object-cover"
+                    style={{ opacity: 1 }}
+                  />
+                </div>
+              </Link>
+
+              {/* Research Card */}
+              <Link
+                href="/research"
+                className="relative w-full rounded-3xl p-8 overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-xl block"
+                style={{
+                  boxShadow: '12px 12px 24px rgba(163,177,198,0.35), -12px -12px 24px rgba(255,255,255,0.8)',
+                  border: '1px solid rgba(255,255,255,0.4)',
+                  background: 'linear-gradient(135deg, #FAF9F6 0%, #F5F4EE 100%)',
+                }}
+              >
+                <div className="flex justify-between items-start mb-12">
+                  <div>
+                    <h3 className="text-4xl md:text-5xl font-bold text-[#1A1A1A]">Research</h3>
+                  </div>
+                  <div className="w-12 h-12 rounded-full border-2 border-[#1A1A1A]/20 flex items-center justify-center group-hover:border-[#FF6B00] transition-colors">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#1A1A1A] group-hover:text-[#FF6B00] transition-colors">
+                      <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                  </div>
+                </div>
+                
+                <p className="text-[#5a4136]/70 text-base leading-relaxed mb-8">
+                  Explore our AI research, experiments, and open-source tools built at the frontier of intelligence.
+                </p>
+                
+                <div className="w-full h-80 rounded-2xl overflow-hidden" style={{
+                  boxShadow: 'inset 0 2px 8px rgba(0,0,0,0.05)',
+                  background: '#ffffff',
+                }}>
+                  <video
+                    className="w-full h-full object-cover"
+                    src="/product.mp4"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    aria-label="AI research video preview"
+                    style={{ transform: 'scale(1.12)', transformOrigin: 'center' }}
+                  />
+                </div>
+              </Link>
             </div>
           </div>
         </section>
@@ -795,25 +1124,6 @@ export default function HomePage() {
             })
           }}
         />
-
-        {/* ══════════════════════ CTA BAND ═════════════════════ */}
-        <section className="py-24 px-6 text-center">
-          <div className="glass-card rounded-3xl max-w-3xl mx-auto py-12 sm:py-16 px-5 sm:px-8">
-            <p className="label-caps text-[#FF6B00] mb-4">Ready to Deploy?</p>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#1A1A1A] mb-6">
-              Deploy AI-Powered CCTV Surveillance on Your Existing Cameras Today
-            </h2>
-            <p className="text-[#5a4136] leading-relaxed mb-8 max-w-xl mx-auto">
-              Talk to our engineers and discover how our scalable security solutions protect high-value assets, eliminate false alarms, and deliver enterprise-grade AI surveillance — for small businesses and global enterprises alike.
-            </p>
-            <Link
-              href="/contact"
-              className="inline-block px-10 py-4 bg-[#FF6B00] text-white rounded-full font-bold text-sm tracking-wide transition-all hover:bg-[#1A1A1A] hover:scale-105"
-            >
-              Schedule a Consultation
-            </Link>
-          </div>
-        </section>
 
       </main>
     </>
