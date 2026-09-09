@@ -54,7 +54,6 @@ export default function ContactPage() {
     name: '', email: '', company: '', reason: '', message: '',
   });
   const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [apiError, setApiError] = useState(null);
 
   function handleChange(e) {
@@ -64,29 +63,35 @@ export default function ContactPage() {
   function handleSubmit(e) {
     e.preventDefault();
     setApiError(null);
-    
-    // Optimistic Update: Instantly show success!
-    setSubmitted(true);
 
-    // Fire the API request in the background
-    fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(form),
-    })
-      .then(async (res) => {
-        const data = await res.json();
-        if (!res.ok || !data.success) {
-          // Revert on API error
-          setSubmitted(false);
-          setApiError(data.errors ? data.errors.join(' ') : 'Something went wrong. Please try again.');
-        }
-      })
-      .catch(() => {
-        // Revert on network error
-        setSubmitted(false);
-        setApiError('Network error. Please check your connection and try again.');
-      });
+    // ── Basic client-side validation ─────────────────────────────
+    const errors = [];
+    if (!form.name || form.name.trim().length < 2) {
+      errors.push('Name is required (min 2 characters).');
+    }
+    if (!form.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+      errors.push('A valid email address is required.');
+    }
+    if (!form.reason || form.reason.trim() === '') {
+      errors.push('Reason for contact is required.');
+    }
+    if (!form.message || form.message.trim().length < 10) {
+      errors.push('Message is required (min 10 characters).');
+    }
+    if (errors.length > 0) {
+      setApiError(errors.join(' '));
+      return;
+    }
+
+    // Frontend-only site — no backend/API to persist this to.
+    // Hand the inquiry off to the visitor's email client instead.
+    const subject = encodeURIComponent(`[Website Inquiry] ${form.reason} — ${form.name}`);
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nEmail: ${form.email}\nCompany: ${form.company || '—'}\nReason: ${form.reason}\n\n${form.message}`
+    );
+    window.location.href = `mailto:info@onekbytelabs.com?subject=${subject}&body=${body}`;
+
+    setSubmitted(true);
   }
 
   return (
@@ -240,24 +245,12 @@ export default function ContactPage() {
 
                     <button
                       type="submit"
-                      disabled={loading}
-                      className="w-full py-4 bg-[#FF6B00] text-white rounded-xl font-bold text-sm tracking-wide transition-all hover:bg-[#1A1A1A] hover:scale-[1.01] active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                      className="w-full py-4 bg-[#FF6B00] text-white rounded-xl font-bold text-sm tracking-wide transition-all hover:bg-[#1A1A1A] hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2"
                     >
-                      {loading ? (
-                        <>
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="animate-spin">
-                            <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
-                          </svg>
-                          Sending…
-                        </>
-                      ) : (
-                        <>
-                          Send Message
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
-                          </svg>
-                        </>
-                      )}
+                      Send Message
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                      </svg>
                     </button>
 
                     <p className="text-xs text-[#5a4136]/60 text-center leading-relaxed">
