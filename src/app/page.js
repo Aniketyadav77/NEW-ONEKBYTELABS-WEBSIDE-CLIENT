@@ -438,8 +438,8 @@ export default function HomePage() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   // Hero typing animation state
-  const fullText1 = "India's first AI‑native ";
-  const fullText2 = "Product Studio & AI Engineering Lab";
+  const fullText1 = "Engineering the future of ";
+  const fullText2 = "proactive surveillance for INDIA";
   const [heroText1, setHeroText1] = useState('');
   const [heroText2, setHeroText2] = useState('');
   const [showLine, setShowLine] = useState(false);
@@ -666,10 +666,10 @@ export default function HomePage() {
             >
               {/* Invisible placeholder for layout */}
               <div className="invisible pointer-events-none" aria-hidden="true">
-                India's first AI‑native{' '}
+                Engineering the future of{' '}
                 <br className="hidden md:block" />
                 <span className="text-[#FF6B00] relative inline-block">
-                  Product Studio & AI Engineering Lab
+                  proactive surveillance for INDIA
                 </span>
               </div>
               
