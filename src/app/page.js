@@ -811,11 +811,6 @@ export default function HomePage() {
                   <img src="/MITSGWALIOR-LOGO.png" alt="MITS Gwalior" />
                 </div>
                 
-                {/* Razorpay Logo */}
-                <div className="logo-item">
-                  <img src="/RAZORPAY-LOGO.png" alt="Razorpay" />
-                </div>
-                
                 {/* Sarvam Logo */}
                 <div className="logo-item">
                   <img src="/SARVAM-LOGO.png" alt="Sarvam" />
@@ -850,11 +845,6 @@ export default function HomePage() {
                 {/* MITS Gwalior Logo */}
                 <div className="logo-item">
                   <img src="/MITSGWALIOR-LOGO.png" alt="MITS Gwalior" />
-                </div>
-                
-                {/* Razorpay Logo */}
-                <div className="logo-item">
-                  <img src="/RAZORPAY-LOGO.png" alt="Razorpay" />
                 </div>
                 
                 {/* Sarvam Logo */}
