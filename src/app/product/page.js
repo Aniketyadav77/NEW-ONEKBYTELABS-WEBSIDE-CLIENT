@@ -18,16 +18,16 @@ const specSections = [
     label: 'Compute Architecture',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="2" y="2" width="20" height="20" rx="3"/><path d="M8 2v20M16 2v20M2 8h20M2 16h20"/>
+        <rect x="2" y="2" width="20" height="20" rx="3" /><path d="M8 2v20M16 2v20M2 8h20M2 16h20" />
       </svg>
     ),
     specs: [
-      { label: 'CPU Architecture',   value: 'RISC-V 64-bit, 8-core' },
-      { label: 'Neural Engine',       value: '8× NPU Cores, 15 TOPS' },
-      { label: 'Memory (RAM)',        value: '16 GB LPDDR5 @ 6400 MT/s' },
-      { label: 'Storage',             value: '256 GB NVMe SSD, 3500 MB/s r/w' },
-      { label: 'Inference Latency',   value: '< 2ms end-to-end' },
-      { label: 'Clock Speed',         value: '3.2 GHz base / 4.1 GHz boost' },
+      { label: 'CPU Architecture', value: 'RISC-V 64-bit, 8-core' },
+      { label: 'Neural Engine', value: '8× NPU Cores, 15 TOPS' },
+      { label: 'Memory (RAM)', value: '16 GB LPDDR5 @ 6400 MT/s' },
+      { label: 'Storage', value: '256 GB NVMe SSD, 3500 MB/s r/w' },
+      { label: 'Inference Latency', value: '< 2ms end-to-end' },
+      { label: 'Clock Speed', value: '3.2 GHz base / 4.1 GHz boost' },
     ],
   },
   {
@@ -35,16 +35,16 @@ const specSections = [
     label: 'Vision & Sensing',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="3"/><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+        <circle cx="12" cy="12" r="3" /><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
       </svg>
     ),
     specs: [
-      { label: 'Camera Inputs',       value: '4× MIPI CSI-2 (4-lane)' },
-      { label: 'Max Resolution',      value: '4K @ 60 FPS per stream' },
-      { label: 'Frame Throughput',    value: '1200 FPS (batched INT8)' },
-      { label: 'Depth Sensing',       value: 'Structured light + ToF' },
-      { label: 'LiDAR Interface',     value: '360° point cloud @ 20Hz' },
-      { label: 'ISP Pipeline',        value: '14-bit HDR, WDR 120dB' },
+      { label: 'Camera Inputs', value: '4× MIPI CSI-2 (4-lane)' },
+      { label: 'Max Resolution', value: '4K @ 60 FPS per stream' },
+      { label: 'Frame Throughput', value: '1200 FPS (batched INT8)' },
+      { label: 'Depth Sensing', value: 'Structured light + ToF' },
+      { label: 'LiDAR Interface', value: '360° point cloud @ 20Hz' },
+      { label: 'ISP Pipeline', value: '14-bit HDR, WDR 120dB' },
     ],
   },
   {
@@ -52,16 +52,16 @@ const specSections = [
     label: 'Connectivity',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        <circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
       </svg>
     ),
     specs: [
-      { label: 'Ethernet',            value: '2× 10 GbE (SFP+)' },
-      { label: 'Wireless',            value: 'Wi-Fi 6E + Bluetooth 5.3' },
-      { label: '5G Modem',            value: 'Optional M.2 5G NR Sub-6GHz' },
-      { label: 'USB',                 value: '2× USB 3.2 Gen 2 (10 Gbps)' },
-      { label: 'Serial / GPIO',       value: 'RS-485, CAN-FD, 32× GPIO' },
-      { label: 'Fiber Backhaul',      value: 'DWDM multi-plex, 100 Gbps' },
+      { label: 'Ethernet', value: '2× 10 GbE (SFP+)' },
+      { label: 'Wireless', value: 'Wi-Fi 6E + Bluetooth 5.3' },
+      { label: '5G Modem', value: 'Optional M.2 5G NR Sub-6GHz' },
+      { label: 'USB', value: '2× USB 3.2 Gen 2 (10 Gbps)' },
+      { label: 'Serial / GPIO', value: 'RS-485, CAN-FD, 32× GPIO' },
+      { label: 'Fiber Backhaul', value: 'DWDM multi-plex, 100 Gbps' },
     ],
   },
   {
@@ -69,16 +69,16 @@ const specSections = [
     label: 'Security & Compliance',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
       </svg>
     ),
     specs: [
-      { label: 'Encryption',          value: 'AES-256 GCM hardware accelerated' },
-      { label: 'Auth Protocol',       value: 'mTLS v1.3 with hardware TPM 2.0' },
-      { label: 'Secure Boot',         value: 'Verified boot chain, PKI-signed' },
-      { label: 'Data at Rest',        value: 'FIPS 140-3 Level 2 compliant' },
-      { label: 'Tamper Detection',    value: 'Physical intrusion sensor + erase' },
-      { label: 'Certifications',      value: 'CE, FCC, UL, RoHS' },
+      { label: 'Encryption', value: 'AES-256 GCM hardware accelerated' },
+      { label: 'Auth Protocol', value: 'mTLS v1.3 with hardware TPM 2.0' },
+      { label: 'Secure Boot', value: 'Verified boot chain, PKI-signed' },
+      { label: 'Data at Rest', value: 'FIPS 140-3 Level 2 compliant' },
+      { label: 'Tamper Detection', value: 'Physical intrusion sensor + erase' },
+      { label: 'Certifications', value: 'CE, FCC, UL, RoHS' },
     ],
   },
   {
@@ -86,16 +86,16 @@ const specSections = [
     label: 'Physical & Environmental',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/>
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><polyline points="9,22 9,12 15,12 15,22" />
       </svg>
     ),
     specs: [
-      { label: 'Dimensions',          value: '160 × 120 × 45 mm' },
-      { label: 'Weight',              value: '780 g' },
-      { label: 'Thermal',             value: '0dB fanless, passive cooling' },
-      { label: 'IP Rating',           value: 'IP67 — dust-tight, waterproof' },
-      { label: 'Temp Range',          value: '-40°C to +85°C operating' },
-      { label: 'Power Consumption',   value: '12–18W typical TDP' },
+      { label: 'Dimensions', value: '160 × 120 × 45 mm' },
+      { label: 'Weight', value: '780 g' },
+      { label: 'Thermal', value: '0dB fanless, passive cooling' },
+      { label: 'IP Rating', value: 'IP67 — dust-tight, waterproof' },
+      { label: 'Temp Range', value: '-40°C to +85°C operating' },
+      { label: 'Power Consumption', value: '12–18W typical TDP' },
     ],
   },
   {
@@ -103,16 +103,16 @@ const specSections = [
     label: 'Software & SDK',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+        <polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />
       </svg>
     ),
     specs: [
-      { label: 'OS',                  value: 'OneKByte EdgeOS (Linux LTS base)' },
-      { label: 'ML Runtimes',         value: 'ONNX, TFLite, PyTorch Mobile' },
-      { label: 'Orchestration',       value: 'Kubernetes (K3s) compatible' },
-      { label: 'OTA Updates',         value: 'Signed delta OTA, A/B partitioning' },
-      { label: 'Management API',      value: 'REST + gRPC, Prometheus metrics' },
-      { label: 'Dev Tools',           value: 'VSCode extension, Docker registry' },
+      { label: 'OS', value: 'OneKByte EdgeOS (Linux LTS base)' },
+      { label: 'ML Runtimes', value: 'ONNX, TFLite, PyTorch Mobile' },
+      { label: 'Orchestration', value: 'Kubernetes (K3s) compatible' },
+      { label: 'OTA Updates', value: 'Signed delta OTA, A/B partitioning' },
+      { label: 'Management API', value: 'REST + gRPC, Prometheus metrics' },
+      { label: 'Dev Tools', value: 'VSCode extension, Docker registry' },
     ],
   },
 ];
@@ -150,9 +150,9 @@ export default function ProductPage() {
           >
             {[
               { value: '15 TOPS', label: 'AI Compute' },
-              { value: '<2 ms',   label: 'Latency'     },
-              { value: 'IP67',    label: 'Protection'  },
-              { value: '0 dB',    label: 'Noise Level' },
+              { value: '<2 ms', label: 'Latency' },
+              { value: 'IP67', label: 'Protection' },
+              { value: '0 dB', label: 'Noise Level' },
             ].map((s) => (
               <div key={s.label} className="neo-stat rounded-2xl p-6 text-center">
                 <div className="text-2xl font-extrabold text-[#FF6B00] mb-1">{s.value}</div>
@@ -184,9 +184,8 @@ export default function ProductPage() {
                   {section.specs.map((spec, i) => (
                     <li
                       key={i}
-                      className={`flex justify-between text-sm py-1.5 ${
-                        i < section.specs.length - 1 ? 'border-b border-white/40' : ''
-                      }`}
+                      className={`flex justify-between text-sm py-1.5 ${i < section.specs.length - 1 ? 'border-b border-white/40' : ''
+                        }`}
                     >
                       <span className="text-[#5a4136]">{spec.label}</span>
                       <span className="font-semibold text-[#1A1A1A] text-right ml-4 max-w-[55%]">

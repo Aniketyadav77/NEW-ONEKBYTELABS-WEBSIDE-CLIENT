@@ -10,7 +10,7 @@ import { motion, AnimatePresence } from "framer-motion"
 
 const navLinks = [
   { href: "/", label: "Home", exact: true },
-  { href: "/portfolio", label: "Portfolio", exact: true },
+  { href: "/portfolio", label: "Products", exact: true },
   { href: "/team", label: "Team", exact: true },
 ] as const
 

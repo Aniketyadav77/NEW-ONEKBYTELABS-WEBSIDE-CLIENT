@@ -434,8 +434,27 @@ export default function HomePage() {
   const firstHeadingRef    = useRef(null);
   const secondHeadingRef   = useRef(null);
   const portfolioImageRef  = useRef(null);
+  const videoSectionRef    = useRef(null);
   const [svgData, setSvgData] = useState(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [isVideoSticky, setIsVideoSticky] = useState(false);
+  const [isVideoClosed, setIsVideoClosed] = useState(false);
+
+  // Persistent Sticky Video scroll listener
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!videoSectionRef.current || isVideoClosed) return;
+      const rect = videoSectionRef.current.getBoundingClientRect();
+      if (rect.bottom < 100) {
+        setIsVideoSticky(true);
+      } else {
+        setIsVideoSticky(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [isVideoClosed]);
 
   // Hero typing animation state
   const fullText1 = "Engineering the future of ";
@@ -856,6 +875,39 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* ══════════════════ 3D ANIMATED VIDEO PLACEHOLDER SECTION ═════════════════ */}
+        <section ref={videoSectionRef} className="w-full py-12 sm:py-16 px-4 sm:px-6 relative overflow-hidden" style={{ background: '#FAF9F6' }}>
+          <div className="max-w-5xl mx-auto" style={{ perspective: '1200px' }}>
+            <div
+              className="relative w-full rounded-3xl p-3 sm:p-4 transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl group overflow-hidden"
+              style={{
+                boxShadow: '16px 16px 32px rgba(163,177,198,0.38), -16px -16px 32px rgba(255,255,255,0.95)',
+                border: '1px solid rgba(255,255,255,0.7)',
+                background: 'linear-gradient(145deg, #FAF9F6 0%, #F3F0EA 100%)',
+                transformStyle: 'preserve-3d',
+              }}
+            >
+              {/* Video Player Card Container */}
+              <div
+                className="relative w-full rounded-2xl overflow-hidden bg-black"
+                style={{
+                  boxShadow: 'inset 0 3px 12px rgba(0,0,0,0.12), 0 10px 30px rgba(0,0,0,0.08)',
+                }}
+              >
+                <video
+                  src="/product.mp4"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  className="w-full h-auto max-h-[560px] object-cover scale-[1.18] origin-center transition-transform duration-700 ease-out"
+                  aria-label="3D AI product video preview"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* ══════════════════ PIPELINE SECTION ═════════════════ */}
         <section
           ref={pipelineSectionRef}
@@ -998,94 +1050,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ══════════════════════ PORTFOLIO & RESEARCH SECTION ═════════════════ */}
-        <section className="w-full py-24 px-4 sm:px-6" style={{ background: '#FAF9F6' }}>
-          <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {/* Portfolio Card */}
-              <Link
-                href="/portfolio"
-                className="relative w-full rounded-3xl p-8 overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-xl block"
-                style={{
-                  boxShadow: '12px 12px 24px rgba(163,177,198,0.35), -12px -12px 24px rgba(255,255,255,0.8)',
-                  border: '1px solid rgba(255,255,255,0.4)',
-                  background: 'linear-gradient(135deg, #FAF9F6 0%, #F5F4EE 100%)',
-                }}
-              >
-                <div className="flex justify-between items-start mb-12">
-                  <div>
-                    <p className="text-xs font-semibold text-[#5a4136]/60 tracking-widest uppercase mb-2">Client Portfolio</p>
-                    <h3 className="text-4xl md:text-5xl font-bold text-[#1A1A1A]">Portfolio</h3>
-                  </div>
-                  <div className="w-12 h-12 rounded-full border-2 border-[#1A1A1A]/20 flex items-center justify-center group-hover:border-[#FF6B00] transition-colors">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#1A1A1A] group-hover:text-[#FF6B00] transition-colors">
-                      <path d="M5 12h14M12 5l7 7-7 7"/>
-                    </svg>
-                  </div>
-                </div>
-                
-                <p className="text-[#5a4136]/70 text-base leading-relaxed mb-8">
-                  Discover the products and platforms we've built across the sectors.
-                </p>
-                
-                <div className="w-full h-80 rounded-2xl overflow-hidden" style={{
-                  boxShadow: 'inset 0 2px 8px rgba(0,0,0,0.05)',
-                  background: '#ffffff',
-                }}>
-                  <img
-                    ref={portfolioImageRef}
-                    src={demoImages[currentImageIndex]}
-                    alt="Portfolio Demo"
-                    className="w-full h-full object-cover"
-                    style={{ opacity: 1 }}
-                  />
-                </div>
-              </Link>
 
-              {/* Research Card */}
-              <Link
-                href="/research"
-                className="relative w-full rounded-3xl p-8 overflow-hidden group cursor-pointer transition-all duration-300 hover:shadow-xl block"
-                style={{
-                  boxShadow: '12px 12px 24px rgba(163,177,198,0.35), -12px -12px 24px rgba(255,255,255,0.8)',
-                  border: '1px solid rgba(255,255,255,0.4)',
-                  background: 'linear-gradient(135deg, #FAF9F6 0%, #F5F4EE 100%)',
-                }}
-              >
-                <div className="flex justify-between items-start mb-12">
-                  <div>
-                    <h3 className="text-4xl md:text-5xl font-bold text-[#1A1A1A]">Research</h3>
-                  </div>
-                  <div className="w-12 h-12 rounded-full border-2 border-[#1A1A1A]/20 flex items-center justify-center group-hover:border-[#FF6B00] transition-colors">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#1A1A1A] group-hover:text-[#FF6B00] transition-colors">
-                      <path d="M5 12h14M12 5l7 7-7 7"/>
-                    </svg>
-                  </div>
-                </div>
-                
-                <p className="text-[#5a4136]/70 text-base leading-relaxed mb-8">
-                  Explore our AI research, experiments, and open-source tools built at the frontier of intelligence.
-                </p>
-                
-                <div className="w-full h-80 rounded-2xl overflow-hidden" style={{
-                  boxShadow: 'inset 0 2px 8px rgba(0,0,0,0.05)',
-                  background: '#ffffff',
-                }}>
-                  <video
-                    className="w-full h-full object-cover"
-                    src="/product.mp4"
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    aria-label="AI research video preview"
-                    style={{ transform: 'scale(1.12)', transformOrigin: 'center' }}
-                  />
-                </div>
-              </Link>
-            </div>
-          </div>
-        </section>
 
         {/* ══════════════════════ SEO JSON-LD (Invisible to Users, Visible to Crawlers) ═════════════════ */}
         <script
@@ -1114,6 +1079,42 @@ export default function HomePage() {
             })
           }}
         />
+        {/* ══════════════════ FLOATING STICKY VIDEO CARD (Persists on Scroll) ═════════════════ */}
+        {isVideoSticky && !isVideoClosed && (
+          <div
+            className="fixed bottom-6 right-6 z-50 w-[280px] sm:w-[340px] rounded-2xl p-2 shadow-2xl transition-all duration-500 animate-in fade-in slide-in-from-bottom-5 overflow-hidden group"
+            style={{
+              boxShadow: '0 20px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.2)',
+              background: 'rgba(26,26,26,0.95)',
+              backdropFilter: 'blur(16px)',
+            }}
+          >
+            {/* Minimal Close Button */}
+            <button
+              onClick={() => setIsVideoClosed(true)}
+              className="absolute top-3 right-3 z-10 text-white/80 hover:text-white p-1.5 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 hover:bg-black/80 transition-all cursor-pointer"
+              aria-label="Close video floating preview"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+
+            {/* Video preview with zoom to hide Veo logo */}
+            <div className="relative rounded-xl overflow-hidden bg-black aspect-video">
+              <video
+                src="/product.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="w-full h-full object-cover scale-[1.18] origin-center"
+                aria-label="Sticky 3D AI video preview"
+              />
+            </div>
+          </div>
+        )}
 
       </main>
     </>

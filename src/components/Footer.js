@@ -82,7 +82,7 @@ export default function Footer() {
             <ul className="space-y-4">
               {[
                 { label: 'Team', href: '/team' },
-                { label: 'Portfolio', href: '/portfolio' },
+                { label: 'Products', href: '/portfolio' },
               ].map((item) => (
                 <li key={item.label}>
                   <Link href={item.href} className="text-sm text-[#5a4136] hover:text-[#FF6B00] transition-colors">
