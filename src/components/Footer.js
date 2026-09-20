@@ -138,7 +138,7 @@ export default function Footer() {
                <li>
                  <Link
                    href="/privacy"
-                   className="text-xs text-[#5a4136]/60 hover:text-[#FF6B00] transition-colors"
+                   className="text-sm text-[#5a4136] hover:text-[#FF6B00] transition-colors"
                  >
                    Privacy Policy
                  </Link>

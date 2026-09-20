@@ -451,7 +451,7 @@ export default function HomePage() {
       current1++;
       if (current1 === fullText1.length) {
         clearInterval(interval1);
-        
+
         let current2 = 0;
         const interval2 = setInterval(() => {
           setHeroText2(fullText2.slice(0, current2 + 1));
@@ -463,7 +463,7 @@ export default function HomePage() {
         }, 80); // Speed of second line
       }
     }, 60); // Speed of first line
-    
+
     return () => clearInterval(interval1);
   }, []);
 
@@ -647,7 +647,7 @@ export default function HomePage() {
       <main className="relative z-10" suppressHydrationWarning>
 
         {/* ══════════════════════ HERO ═════════════════════════ */}
-        <section className="min-h-[90vh] flex flex-col items-center justify-start px-4 sm:px-6 pt-[14vh] sm:pt-[18vh] pb-16">
+        <section className="min-h-[90vh] flex flex-col items-center justify-start px-4 sm:px-6 pt-[24vh] sm:pt-[28vh] pb-16">
           <div className="flex flex-col items-center text-center max-w-5xl w-full">
 
             <h1
@@ -662,7 +662,7 @@ export default function HomePage() {
                   proactive surveillance for INDIA
                 </span>
               </div>
-              
+
               {/* Actual typing text */}
               <div className="absolute inset-0 top-0 left-0 w-full h-full">
                 {heroText1}{' '}
@@ -675,10 +675,10 @@ export default function HomePage() {
                     height="8" viewBox="0 0 400 8"
                     preserveAspectRatio="none" fill="none"
                   >
-                    <path 
-                      d="M0 5 Q100 0 200 5 T400 5" 
-                      stroke="#FF6B00" 
-                      strokeWidth="2" 
+                    <path
+                      d="M0 5 Q100 0 200 5 T400 5"
+                      stroke="#FF6B00"
+                      strokeWidth="2"
                       strokeDasharray="410"
                       strokeDashoffset={showLine ? 0 : 410}
                       style={{ transition: 'stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1)' }}
