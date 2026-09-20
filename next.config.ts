@@ -7,10 +7,16 @@ const nextConfig: NextConfig = {
     buildActivity: false,
   } as any,
   images: {
+    formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       { protocol: 'https', hostname: 'images.unsplash.com' },
       { protocol: 'https', hostname: 'plus.unsplash.com' },
     ],
+  },
+  poweredByHeader: false,
+  compress: true,
+  experimental: {
+    optimizePackageImports: ['framer-motion', 'gsap', '@gsap/react'],
   },
 };
 

@@ -202,9 +202,11 @@ function MonitorCard({ node }) {
               }}
             >
               {/* Screen Content \u2014 Full bleed image of the anomaly dashboard */}
-              <img 
-                src="/anamoly_dashboard.png" 
-                alt="Anomaly Dashboard" 
+              <img
+                src="/anamoly_dashboard.png"
+                alt="Anomaly Dashboard"
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover z-20"
                 style={{ pointerEvents: 'none' }}
               />
@@ -349,6 +351,8 @@ function PipelineCard({ node }) {
               <img
                 src={node.image}
                 alt={node.title || 'Module image'}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto rounded-lg object-cover"
               />
             </div>
@@ -437,6 +441,7 @@ export default function HomePage() {
   const videoSectionRef    = useRef(null);
   const [svgData, setSvgData] = useState(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [videoInView, setVideoInView] = useState(false);
   // Hero typing animation state
   const fullText1 = "Engineering the future of ";
   const fullText2 = "proactive surveillance for INDIA";
@@ -465,6 +470,25 @@ export default function HomePage() {
     }, 60); // Speed of first line
 
     return () => clearInterval(interval1);
+  }, []);
+
+  /* Defer the product video until its section nears the viewport —
+     it's several sections below the hero, so there's no reason to make
+     visitors download 2MB+ of video before they've even scrolled. */
+  useEffect(() => {
+    const el = videoSectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVideoInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '400px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   /* Initialize GSAP performance optimizations on client side after hydration */
@@ -773,73 +797,73 @@ export default function HomePage() {
               <div className="logos-scroll-wrapper">
                 {/* NVIDIA Logo */}
                 <div className="logo-item">
-                  <img src="/NVEDIA LOGO.png" alt="NVIDIA" />
+                  <img src="/NVEDIA LOGO.png" alt="NVIDIA" loading="lazy" decoding="async" />
                 </div>
                 
                 {/* India 2047 Logo */}
                 <div className="logo-item">
-                  <img src="/INDIA2047-LOGO-NEW.png" alt="India 2047" />
+                  <img src="/INDIA2047-LOGO-NEW.png" alt="India 2047" loading="lazy" decoding="async" />
                 </div>
                 
                 {/* IIT Roorkee Logo */}
                 <div className="logo-item">
-                  <img src="/IITROORKE-LOGO.png" alt="IIT Roorkee" />
+                  <img src="/IITROORKE-LOGO.png" alt="IIT Roorkee" loading="lazy" decoding="async" />
                 </div>
                 
                 {/* DPIIT Logo */}
                 <div className="logo-item">
-                  <img src="/DPIIT-LOGO.png" alt="DPIIT" />
+                  <img src="/DPIIT-LOGO.png" alt="DPIIT" loading="lazy" decoding="async" />
                 </div>
                 
                 {/* DSH Ventures Logo */}
                 <div className="logo-item">
-                  <img src="/DSH-VENTURS LOGO.png" alt="DSH Ventures" />
+                  <img src="/DSH-VENTURS LOGO.png" alt="DSH Ventures" loading="lazy" decoding="async" />
                 </div>
                 
                 {/* MITS Gwalior Logo */}
                 <div className="logo-item">
-                  <img src="/MITSGWALIOR-LOGO.png" alt="MITS Gwalior" />
+                  <img src="/MITSGWALIOR-LOGO.png" alt="MITS Gwalior" loading="lazy" decoding="async" />
                 </div>
                 
                 {/* Sarvam Logo */}
                 <div className="logo-item">
-                  <img src="/SARVAM-LOGO.png" alt="Sarvam" />
+                  <img src="/SARVAM-LOGO.png" alt="Sarvam" loading="lazy" decoding="async" />
                 </div>
 
                 {/* Duplicate logos for seamless loop */}
                 {/* NVIDIA Logo */}
                 <div className="logo-item">
-                  <img src="/NVEDIA LOGO.png" alt="NVIDIA" />
+                  <img src="/NVEDIA LOGO.png" alt="NVIDIA" loading="lazy" decoding="async" />
                 </div>
                 
                 {/* India 2047 Logo */}
                 <div className="logo-item">
-                  <img src="/INDIA2047-LOGO-NEW.png" alt="India 2047" />
+                  <img src="/INDIA2047-LOGO-NEW.png" alt="India 2047" loading="lazy" decoding="async" />
                 </div>
                 
                 {/* IIT Roorkee Logo */}
                 <div className="logo-item">
-                  <img src="/IITROORKE-LOGO.png" alt="IIT Roorkee" />
+                  <img src="/IITROORKE-LOGO.png" alt="IIT Roorkee" loading="lazy" decoding="async" />
                 </div>
                 
                 {/* DPIIT Logo */}
                 <div className="logo-item">
-                  <img src="/DPIIT-LOGO.png" alt="DPIIT" />
+                  <img src="/DPIIT-LOGO.png" alt="DPIIT" loading="lazy" decoding="async" />
                 </div>
                 
                 {/* DSH Ventures Logo */}
                 <div className="logo-item">
-                  <img src="/DSH-VENTURS LOGO.png" alt="DSH Ventures" />
+                  <img src="/DSH-VENTURS LOGO.png" alt="DSH Ventures" loading="lazy" decoding="async" />
                 </div>
                 
                 {/* MITS Gwalior Logo */}
                 <div className="logo-item">
-                  <img src="/MITSGWALIOR-LOGO.png" alt="MITS Gwalior" />
+                  <img src="/MITSGWALIOR-LOGO.png" alt="MITS Gwalior" loading="lazy" decoding="async" />
                 </div>
                 
                 {/* Sarvam Logo */}
                 <div className="logo-item">
-                  <img src="/SARVAM-LOGO.png" alt="Sarvam" />
+                  <img src="/SARVAM-LOGO.png" alt="Sarvam" loading="lazy" decoding="async" />
                 </div>
               </div>
             </div>
@@ -862,18 +886,23 @@ export default function HomePage() {
               <div
                 className="relative w-full rounded-2xl overflow-hidden bg-black"
                 style={{
+                  aspectRatio: '16 / 9',
+                  maxHeight: 560,
                   boxShadow: 'inset 0 3px 12px rgba(0,0,0,0.12), 0 10px 30px rgba(0,0,0,0.08)',
                 }}
               >
-                <video
-                  src="/product.mp4"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  className="w-full h-auto max-h-[560px] object-cover scale-[1.18] origin-center transition-transform duration-700 ease-out"
-                  aria-label="3D AI product video preview"
-                />
+                {videoInView && (
+                  <video
+                    src="/product.mp4"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="none"
+                    className="w-full h-full object-cover scale-[1.18] origin-center transition-transform duration-700 ease-out"
+                    aria-label="3D AI product video preview"
+                  />
+                )}
               </div>
             </div>
           </div>
