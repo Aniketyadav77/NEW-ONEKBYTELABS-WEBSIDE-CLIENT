@@ -16,6 +16,9 @@ const navLinks = [
 
 export default function Navbar() {
   const pathname = usePathname()
+  // The Argus product page uses a dark, fixed bar over its full-screen video hero
+  const isArgus = pathname === "/portfolio"
+  const [navHidden, setNavHidden] = useState(false)
 
   // Track mouse coordinates for specular refraction effect
   const navRef = useRef<HTMLDivElement>(null)
@@ -27,6 +30,30 @@ export default function Navbar() {
   useEffect(() => {
     setMobileOpen(false)
   }, [pathname])
+
+  useEffect(() => {
+    if (!isArgus) return
+    let frame: number | undefined
+    let lastY = window.scrollY
+    const update = () => {
+      frame = undefined
+      const y = window.scrollY
+      // Slide the bar away while scrolling down the page, bring it back on the way up
+      if (Math.abs(y - lastY) > 4) {
+        setNavHidden(y > lastY && y > 120)
+        lastY = y
+      }
+    }
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update) }
+    update()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", onScroll)
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [isArgus])
 
   // Prevent body scroll when mobile menu is open
   useEffect(() => {
@@ -69,7 +96,10 @@ export default function Navbar() {
           />
           <div className="flex flex-col items-center -mt-3 sm:-mt-4 md:-mt-5 relative z-20">
             <span
-              className="font-bold text-[15px] sm:text-[18px] md:text-[22px] tracking-[0.15em] leading-[0.8] bg-gradient-to-r from-slate-600 via-slate-400 to-slate-800 bg-clip-text text-transparent filter drop-shadow-[0_1px_1px_rgba(0,0,0,0.3)]"
+              className={cn(
+                "font-bold text-[15px] sm:text-[18px] md:text-[22px] tracking-[0.15em] leading-[0.8] bg-clip-text text-transparent filter drop-shadow-[0_1px_1px_rgba(0,0,0,0.3)] bg-gradient-to-r",
+                isArgus ? "from-slate-200 via-white to-slate-300" : "from-slate-600 via-slate-400 to-slate-800"
+              )}
             >
               ONEKBYTE
             </span>
@@ -84,7 +114,10 @@ export default function Navbar() {
         </Link>
       </div>
 
-      <header className="fixed top-0 left-0 w-full z-50 flex items-center justify-center px-4 py-4 sm:px-6 sm:py-6 md:px-10 md:py-8 pointer-events-none">
+      <header className={cn(
+        "fixed top-0 left-0 w-full z-50 flex items-center justify-center px-4 py-4 sm:px-6 sm:py-6 md:px-10 md:py-8 pointer-events-none transition-transform duration-500 ease-out",
+        isArgus && navHidden && !mobileOpen ? "-translate-y-[130%]" : "translate-y-0"
+      )}>
 
         {/* ── Desktop Capsule Navigation ────────────────────── */}
         <nav
@@ -92,7 +125,7 @@ export default function Navbar() {
           onMouseMove={handleMouseMove}
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
-          className="liquid-glass-nav rounded-full items-center gap-1.5 px-4 py-2.5 sm:px-6 sm:py-3.5 pointer-events-auto overflow-hidden group select-none hidden md:flex"
+          className={cn("liquid-glass-nav rounded-full items-center gap-1.5 px-4 py-2.5 sm:px-6 sm:py-3.5 pointer-events-auto overflow-hidden group select-none hidden md:flex", isArgus && "is-dark")}
         >
           {/* Shifting background ambient glare shimmer */}
           <div className="shimmer-glare rounded-full" />
@@ -131,7 +164,9 @@ export default function Navbar() {
                     "relative flex flex-col items-center px-4 py-2.5 rounded-full text-[13.5px] font-semibold tracking-wide transition-colors duration-300",
                     isActive
                       ? "text-[#FF6B00]"
-                      : "text-[#5a4136] hover:text-[#FF6B00]"
+                      : isArgus
+                        ? "text-[#e8e8e8]/80 hover:text-[#FF6B00]"
+                        : "text-[#5a4136] hover:text-[#FF6B00]"
                   )}
                   style={{ fontFamily: "'Hanken Grotesk', sans-serif", letterSpacing: "0.04em" }}
                 >
@@ -139,7 +174,12 @@ export default function Navbar() {
                   {isActive && (
                     <motion.span
                       layoutId="navbar-active-tab"
-                      className="absolute inset-0 bg-white/70 shadow-[0_2px_12px_rgba(255,107,0,0.06),inset_0_1.5px_1px_rgba(255,255,255,0.95)] border border-[#FF6B00]/10 rounded-full -z-10"
+                      className={cn(
+                        "absolute inset-0 rounded-full -z-10 border",
+                        isArgus
+                          ? "bg-white/10 border-white/20 shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.25)]"
+                          : "bg-white/70 border-[#FF6B00]/10 shadow-[0_2px_12px_rgba(255,107,0,0.06),inset_0_1.5px_1px_rgba(255,255,255,0.95)]"
+                      )}
                       transition={{ type: "spring", stiffness: 380, damping: 28 }}
                     />
                   )}
@@ -156,7 +196,7 @@ export default function Navbar() {
           </div>
 
           {/* ── Divider ────────────────────────────────────── */}
-          <div className="w-px h-6 bg-black/10 mx-2 self-center opacity-60 relative z-10" />
+          <div className={cn("w-px h-6 mx-2 self-center opacity-60 relative z-10", isArgus ? "bg-white/25" : "bg-black/10")} />
 
           {/* ── Liquid Glass CTA Button ───────────────────── */}
           <div className="relative z-10 flex items-center">
@@ -166,8 +206,10 @@ export default function Navbar() {
                 variant="default"
                 className={cn(
                   "rounded-full px-5 py-2.5 text-[13px] font-bold tracking-wide shadow-[0_2px_8px_rgba(255,107,0,0.04)]",
-                  "text-[#FF6B00] border border-[#FF6B00]/30 hover:scale-105 transition-transform duration-300",
-                  "hover:text-[#a04100] hover:border-[#FF6B00]/60"
+                  "border hover:scale-105 transition-transform duration-300",
+                  isArgus
+                    ? "text-[#FF6B00] border-[#FF6B00]/45 hover:text-[#ffa05c] hover:border-[#FF6B00]/80"
+                    : "text-[#FF6B00] border-[#FF6B00]/30 hover:text-[#a04100] hover:border-[#FF6B00]/60"
                 )}
                 style={{ fontFamily: "'Hanken Grotesk', sans-serif", letterSpacing: "0.04em" } as React.CSSProperties}
               >
@@ -181,19 +223,19 @@ export default function Navbar() {
         <button
           onClick={() => setMobileOpen((v) => !v)}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className="md:hidden pointer-events-auto ml-auto fixed top-4 right-4 z-[60] w-11 h-11 rounded-full liquid-glass-nav flex items-center justify-center"
+          className={cn("md:hidden pointer-events-auto ml-auto fixed top-4 right-4 z-[60] w-11 h-11 rounded-full liquid-glass-nav flex items-center justify-center", isArgus && "is-dark")}
         >
           <span className="flex flex-col gap-[5px] items-center justify-center w-5">
             <span
-              className="block w-5 h-[2px] bg-[#1A1A1A] rounded-full transition-all duration-300 origin-center"
+              className={cn("block w-5 h-[2px] rounded-full transition-all duration-300 origin-center", isArgus ? "bg-[#e8e8e8]" : "bg-[#1A1A1A]")}
               style={mobileOpen ? { transform: "rotate(45deg) translateY(3.5px)" } : {}}
             />
             <span
-              className="block w-5 h-[2px] bg-[#1A1A1A] rounded-full transition-all duration-300"
+              className={cn("block w-5 h-[2px] rounded-full transition-all duration-300", isArgus ? "bg-[#e8e8e8]" : "bg-[#1A1A1A]")}
               style={mobileOpen ? { opacity: 0, transform: "scaleX(0)" } : {}}
             />
             <span
-              className="block w-5 h-[2px] bg-[#1A1A1A] rounded-full transition-all duration-300 origin-center"
+              className={cn("block w-5 h-[2px] rounded-full transition-all duration-300 origin-center", isArgus ? "bg-[#e8e8e8]" : "bg-[#1A1A1A]")}
               style={mobileOpen ? { transform: "rotate(-45deg) translateY(-3.5px)" } : {}}
             />
           </span>
@@ -242,7 +284,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="fixed inset-0 z-[55] md:hidden flex flex-col"
+            className={cn("fixed inset-0 z-[55] flex flex-col", !isArgus && "md:hidden")}
             style={{
               background: "rgba(250, 249, 246, 0.96)",
               backdropFilter: "blur(28px)",

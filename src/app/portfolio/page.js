@@ -2,82 +2,201 @@
 
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
+import ArgusHero from './ArgusHero';
+
+const ARCH_COPY = 'Argus integrates directly into existing IP CCTV networks without replacing legacy camera infrastructure. Operating autonomously at the edge, it transforms passive security streams into zero-latency threat detection vectors.'.split(' ');
 
 export default function ArgusProductPage() {
-  const videoStageRef = useRef(null);
+  const shutterTrackRef = useRef(null);
+  const shutterFrameRef = useRef(null);
+  const shutterVideoRef = useRef(null);
+  const archTrackRef = useRef(null);
+  const archBlockRef = useRef(null);
 
+  // Scroll-driven shutter: only clip-path is animated, never scale or translate.
   useEffect(() => {
-    let animationFrame;
-    let lastScrollY = window.scrollY;
-    let scrollingUp = false;
+    const track = shutterTrackRef.current;
+    const frame = shutterFrameRef.current;
+    if (!track || !frame) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const updateVideoFrame = () => {
-      const stage = videoStageRef.current;
-      if (stage) {
-        const { top, height } = stage.getBoundingClientRect();
-        const progress = Math.max(-1, Math.min(1, ((window.innerHeight / 2) - (top + height / 2)) / window.innerHeight));
-        stage.style.setProperty('--frame-lift', `${(progress * -22) - (scrollingUp ? 12 : 0)}px`);
-        stage.style.setProperty('--frame-tilt-x', `${(progress * 6) + (scrollingUp ? 4 : 0)}deg`);
-        stage.style.setProperty('--frame-tilt-y', `${progress * -2.5}deg`);
-      }
-      animationFrame = undefined;
+    // Share of the track's scroll range the shutter takes to open fully.
+    // Smaller = opens with less scrolling. The rest of the track is the hold.
+    const OPEN_WITHIN = 0.1;
+    const easeOut = (t) => 1 - (1 - t) ** 3;
+    let current = 0;
+    let target = 0;
+    let latched = false; // once fully open it stays open, in both scroll directions
+    let frameId;
+    let running = false;
+
+    const readTarget = () => {
+      const { top, height } = track.getBoundingClientRect();
+      const range = height - window.innerHeight;
+      const p = range > 0 ? Math.min(1, Math.max(0, -top / range)) : 1;
+      target = latched ? 1 : easeOut(Math.min(1, p / OPEN_WITHIN));
+      if (target > 0.999) { target = 1; latched = true; }
+    };
+
+    const tick = () => {
+      current += (target - current) * 0.3; // rAF lerp: smooths the motion without lagging behind
+      if (Math.abs(target - current) < 0.0005) current = target;
+      frame.style.setProperty('--s', current.toFixed(4));
+      if (current !== target) frameId = requestAnimationFrame(tick);
+      else { frameId = undefined; running = false; }
     };
 
     const onScroll = () => {
-      scrollingUp = window.scrollY < lastScrollY;
-      lastScrollY = window.scrollY;
-      if (!animationFrame) animationFrame = window.requestAnimationFrame(updateVideoFrame);
+      readTarget();
+      if (!running) { running = true; frameId = requestAnimationFrame(tick); }
     };
 
-    updateVideoFrame();
+    readTarget();
+    current = target;
+    frame.style.setProperty('--s', current.toFixed(4));
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     return () => {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
-      if (animationFrame) window.cancelAnimationFrame(animationFrame);
+      if (frameId) cancelAnimationFrame(frameId);
     };
   }, []);
 
+  // Word-by-word reveal: scroll position lights the copy one word at a time.
+  useEffect(() => {
+    const track = archTrackRef.current;
+    const block = archBlockRef.current;
+    if (!track || !block) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let current = 0;
+    let target = 0;
+    let frameId;
+    let running = false;
+
+    const readTarget = () => {
+      const { top, height } = track.getBoundingClientRect();
+      // The words are all lit by 80% of the pinned range; the remaining 20% holds
+      // the finished paragraph still before the section releases.
+      const range = height - window.innerHeight;
+      const p = range > 0 ? Math.min(1, Math.max(0, -top / range)) : 1;
+      target = Math.min(1, p / 0.8);
+    };
+
+    const tick = () => {
+      current += (target - current) * 0.25;
+      if (Math.abs(target - current) < 0.0005) current = target;
+      block.style.setProperty('--w', current.toFixed(4));
+      if (current !== target) frameId = requestAnimationFrame(tick);
+      else { frameId = undefined; running = false; }
+    };
+
+    const onScroll = () => {
+      readTarget();
+      if (!running) { running = true; frameId = requestAnimationFrame(tick); }
+    };
+
+    readTarget();
+    current = target;
+    block.style.setProperty('--w', current.toFixed(4));
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frameId) cancelAnimationFrame(frameId);
+    };
+  }, []);
+
+  // Play the demo only while it is on screen.
+  useEffect(() => {
+    const frame = shutterFrameRef.current;
+    if (!frame) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      const video = shutterVideoRef.current;
+      if (!video) return;
+      if (entry.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    }, { threshold: 0.01 });
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <main className="min-h-screen bg-[#FAF9F6] hardware-grid text-[#1A1A1A] selection:bg-[#FF6B00] selection:text-black">
+    <main className="min-h-screen bg-black text-[#1A1A1A] selection:bg-[#FF6B00] selection:text-black">
       <style>{`
-        .argus-video-stage { --frame-lift: 0px; --frame-tilt-x: 0deg; --frame-tilt-y: 0deg; position: relative; perspective: 1600px; }
-        .argus-video-stage::before { content: ''; position: absolute; inset: 8% 5%; z-index: 0; border-radius: 2.5rem; background: radial-gradient(ellipse, rgba(116, 104, 91, .24), transparent 68%); filter: blur(28px); }
-        .argus-video-frame { position: relative; z-index: 1; border: 1px solid rgba(255, 255, 255, .92); background: linear-gradient(145deg, #fff 0%, #e5e1d9 48%, #c9c4bb 100%); box-shadow: 26px 30px 58px rgba(79, 72, 62, .42), -20px -20px 42px rgba(255, 255, 255, .98), inset 3px 3px 6px rgba(255, 255, 255, .95), inset -4px -4px 9px rgba(121, 112, 99, .28); transform: translate3d(0, var(--frame-lift), 0) rotateX(var(--frame-tilt-x)) rotateY(var(--frame-tilt-y)); transform-style: preserve-3d; transition: transform 220ms cubic-bezier(.22, 1, .36, 1); will-change: transform; }
+        .argus-shutter-track { height: 140vh; }
+        .argus-shutter-frame {
+          /* Closed: a thin slit sitting below the centre line, about 63vw wide.
+             Open: the full viewport. Only clip-path animates. */
+          --s: 0; --ix0: 18.5; --top0: 58; --bottom0: 40;
+          position: relative;
+          width: 100vw;
+          height: 100svh;
+          background: #000;
+          outline: 1px solid rgba(255, 255, 255, .08);
+          outline-offset: -1px;
+          clip-path: inset(
+            calc((1 - var(--s)) * var(--top0) * 1%)
+            calc((1 - var(--s)) * var(--ix0) * 1%)
+            calc((1 - var(--s)) * var(--bottom0) * 1%)
+          );
+          will-change: clip-path;
+        }
+        @media (max-width: 639px) {
+          .argus-shutter-track { height: 120vh; }
+          .argus-shutter-frame { --ix0: 6; }
+        }
+        .argus-arch-track { height: 230vh; }
+        .argus-arch-copy { --w: 0; }
+        .argus-arch-word {
+          /* Each word lights as the scroll progress passes its index. */
+          opacity: clamp(.12, calc(var(--w) * var(--n) - var(--i)), 1);
+          transition: none;
+        }
+        @media (max-width: 639px) { .argus-arch-track { height: 185vh; } }
+        @media (prefers-reduced-motion: reduce) {
+          .argus-arch-track { height: auto; }
+          .argus-arch-pin { position: static; height: auto; padding: 18vh 0; }
+          .argus-arch-word { opacity: 1; }
+          .argus-shutter-track { height: auto; }
+          .argus-shutter-pin { position: static; height: auto; }
+          .argus-shutter-frame { --s: 1; clip-path: none; }
+        }
       `}</style>
 
-      <section className="relative flex min-h-[90vh] flex-col justify-between overflow-hidden border-b border-black/10 bg-[#FAF9F6] px-4 pb-16 pt-28 sm:px-8 md:px-16">
-        <div className="relative z-10 border-b border-black/10 pb-4"><span className="block h-2 w-2 rounded-full bg-[#FF6B00] animate-ping" /></div>
-        <div className="relative z-10 my-auto py-12">
-          <h1 className="select-none text-[22vw] font-black uppercase leading-none tracking-tighter text-[#1A1A1A] sm:text-[20vw] md:text-[18vw] xl:text-[220px]">ARGUS</h1>
-          <div className="mt-4 grid grid-cols-1 items-end gap-6 md:grid-cols-12">
-            <p className="text-xl font-light leading-snug tracking-tight text-[#1A1A1A]/90 sm:text-2xl md:col-span-8 md:text-3xl">The Autonomous Operating System for Proactive Surveillance &amp; Real-Time Edge Intelligence.</p>
-            <div className="flex flex-col items-start gap-4 sm:flex-row md:col-span-4 md:flex-col md:items-end">
-              <Link href="/contact" className="w-full bg-[#1A1A1A] px-8 py-4 text-center text-xs font-bold uppercase tracking-widest text-white transition-all hover:bg-[#FF6B00] sm:w-auto">Request Eval Unit</Link>
-              <Link href="/contact" className="w-full border border-black/30 px-8 py-4 text-center text-xs font-bold uppercase tracking-widest text-[#1A1A1A] transition-all hover:border-black sm:w-auto">Contact AI Lab</Link>
-            </div>
+      <ArgusHero />
+
+      {/* Everything after the hero is opaque and stacked above the fixed video */}
+      <div className="relative z-10 bg-[#FAF9F6] hardware-grid">
+      {/* Shutter: a flat black frame that opens from its centre on scroll */}
+      <section ref={shutterTrackRef} className="argus-shutter-track relative w-full bg-[#1e2124]">
+        <div className="argus-shutter-pin sticky top-0 h-[100svh] overflow-hidden">
+          <div ref={shutterFrameRef} className="argus-shutter-frame">
+            <video
+              ref={shutterVideoRef}
+              className="absolute inset-0 h-full w-full object-cover"
+              src="/argus_video_1.mp4"
+              poster="/argus_video_1_poster.jpg"
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              aria-label="Argus product demonstration"
+            />
           </div>
         </div>
       </section>
 
-      <section className="w-full overflow-hidden bg-[#e9e6df] px-4 py-16 sm:px-8 sm:py-24 md:px-12">
-        <div ref={videoStageRef} className="argus-video-stage mx-auto w-full max-w-[1800px]">
-          <div className="argus-video-frame rounded-[1.75rem] p-3 sm:rounded-[2.5rem] sm:p-5">
-            <div className="overflow-hidden rounded-[1.1rem] border border-black/10 bg-black shadow-[inset_7px_7px_15px_rgba(104,95,84,0.38),inset_-7px_-7px_15px_rgba(255,255,255,0.72)] sm:rounded-[1.8rem]">
-              <video className="block min-h-[42vh] w-full scale-[1.12] object-cover sm:min-h-[55vh]" src="/argus_video_1.mp4" autoPlay loop muted playsInline preload="metadata" aria-label="Argus product demonstration" />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-b border-black/10 px-4 py-24 sm:px-8 md:px-16">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-start gap-12 md:grid-cols-12">
-          <div className="font-mono text-xs uppercase tracking-widest text-[#FF6B00] md:col-span-3">// 01 ARCHITECTURE</div>
-          <div className="md:col-span-9">
-            <h2 className="mb-6 text-3xl font-extrabold leading-tight tracking-tight text-[#1A1A1A] sm:text-5xl">Thousands of Cameras. Millions of Frames. A Single Threat Matrix.</h2>
-            <p className="max-w-3xl text-lg font-light leading-relaxed text-black/65">Argus integrates directly into existing IP CCTV networks without replacing legacy camera infrastructure. Operating autonomously at the edge, it transforms passive security streams into zero-latency threat detection vectors.</p>
-          </div>
+      {/* Architecture copy, lit word by word while pinned */}
+      <section ref={archTrackRef} className="argus-arch-track relative w-full bg-[#1e2124]">
+        <div className="argus-arch-pin sticky top-0 flex h-[100svh] items-center justify-center px-6 sm:px-10">
+          <p ref={archBlockRef} className="argus-arch-copy mx-auto max-w-5xl text-center text-2xl font-light leading-snug tracking-tight text-[#e8e8e8] sm:text-4xl md:text-5xl">
+            {ARCH_COPY.map((word, i) => (
+              <span key={i} className="argus-arch-word" style={{ '--i': i, '--n': ARCH_COPY.length }}>{word} </span>
+            ))}
+          </p>
         </div>
       </section>
 
@@ -92,6 +211,7 @@ export default function ArgusProductPage() {
           </div>
         </div>
       </section>
+      </div>
     </main>
   );
 }

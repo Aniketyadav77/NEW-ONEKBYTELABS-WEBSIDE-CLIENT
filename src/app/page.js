@@ -437,25 +437,6 @@ export default function HomePage() {
   const videoSectionRef    = useRef(null);
   const [svgData, setSvgData] = useState(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [isVideoSticky, setIsVideoSticky] = useState(false);
-  const [isVideoClosed, setIsVideoClosed] = useState(false);
-
-  // Persistent Sticky Video scroll listener
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!videoSectionRef.current || isVideoClosed) return;
-      const rect = videoSectionRef.current.getBoundingClientRect();
-      if (rect.bottom < 100) {
-        setIsVideoSticky(true);
-      } else {
-        setIsVideoSticky(false);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [isVideoClosed]);
-
   // Hero typing animation state
   const fullText1 = "Engineering the future of ";
   const fullText2 = "proactive surveillance for INDIA";
@@ -1079,43 +1060,6 @@ export default function HomePage() {
             })
           }}
         />
-        {/* ══════════════════ FLOATING STICKY VIDEO CARD (Persists on Scroll) ═════════════════ */}
-        {isVideoSticky && !isVideoClosed && (
-          <div
-            className="fixed bottom-6 right-6 z-50 w-[280px] sm:w-[340px] rounded-2xl p-2 shadow-2xl transition-all duration-500 animate-in fade-in slide-in-from-bottom-5 overflow-hidden group"
-            style={{
-              boxShadow: '0 20px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.2)',
-              background: 'rgba(26,26,26,0.95)',
-              backdropFilter: 'blur(16px)',
-            }}
-          >
-            {/* Minimal Close Button */}
-            <button
-              onClick={() => setIsVideoClosed(true)}
-              className="absolute top-3 right-3 z-10 text-white/80 hover:text-white p-1.5 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 hover:bg-black/80 transition-all cursor-pointer"
-              aria-label="Close video floating preview"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            </button>
-
-            {/* Video preview with zoom to hide Veo logo */}
-            <div className="relative rounded-xl overflow-hidden bg-black aspect-video">
-              <video
-                src="/product.mp4"
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="w-full h-full object-cover scale-[1.18] origin-center"
-                aria-label="Sticky 3D AI video preview"
-              />
-            </div>
-          </div>
-        )}
-
       </main>
     </>
   );

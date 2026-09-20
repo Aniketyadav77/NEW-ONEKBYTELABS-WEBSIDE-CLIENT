@@ -99,6 +99,75 @@ body {
   z-index: 2;
 }
 
+/* ─── Dark variant of the nav glass (Argus product page) ─── */
+.liquid-glass-nav.is-dark {
+  background: rgba(18, 20, 22, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 20px 48px -10px rgba(0, 0, 0, 0.45),
+    0 8px 24px -6px rgba(255, 107, 0, 0.06),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.28),
+    inset 0 -1.5px 3px rgba(0, 0, 0, 0.35),
+    inset 0 0 12px rgba(255, 255, 255, 0.06);
+}
+
+.liquid-glass-nav.is-dark::before {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.40) 0%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(255, 107, 0, 0.28) 55%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+}
+
+/* ─── Liquid Glass Bar (full-width variant of the nav glass) ─── */
+.liquid-glass-bar {
+  position: relative;
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(28px) saturate(1.25);
+  -webkit-backdrop-filter: blur(28px) saturate(1.25);
+  box-shadow:
+    0 18px 40px -18px rgba(0, 0, 0, 0.10),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 3px rgba(0, 0, 0, 0.03),
+    inset 0 0 12px rgba(255, 255, 255, 0.45);
+  transition: background 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass-bar.is-solid { background: rgba(250, 249, 246, 0.86); }
+
+/* Specular hairline along the bottom edge */
+.liquid-glass-bar::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    rgba(255, 255, 255, 0.90) 0%,
+    rgba(255, 255, 255, 0.30) 40%,
+    rgba(255, 107, 0, 0.30) 55%,
+    rgba(255, 255, 255, 0.80) 100%);
+  pointer-events: none;
+}
+
+.liquid-glass-bar.is-dark {
+  background: rgba(8, 10, 12, 0.34);
+  box-shadow:
+    0 18px 40px -18px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+.liquid-glass-bar.is-dark.is-solid { background: rgba(30, 33, 36, 0.93); }
+
+.liquid-glass-bar.is-dark::after {
+  background: linear-gradient(90deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.06) 40%,
+    rgba(255, 107, 0, 0.35) 55%,
+    rgba(255, 255, 255, 0.14) 100%);
+}
+
 @keyframes liquid-shimmer {
   0% {
     transform: translateX(-150%) skewX(-25deg);
@@ -281,7 +350,9 @@ body {
 
 /* ─── Mobile-safety global rules ─────────────────────────── */
 html, body {
-  overflow-x: hidden;
+  /* clip, not hidden: `hidden` turns the page into a scroll container and
+     breaks position: sticky for every pinned section on the site */
+  overflow-x: clip;
   max-width: 100%;
 }
 
