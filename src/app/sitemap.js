@@ -15,6 +15,7 @@ export default function sitemap() {
     { url: `${BASE_URL}/solutions/government`,         changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/solutions/public-safety`,      changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE_URL}/solutions/women-safety`,       changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE_URL}/privacy`,                      changeFrequency: 'yearly',  priority: 0.3 },
   ];
 
   return staticRoutes.map((route) => ({

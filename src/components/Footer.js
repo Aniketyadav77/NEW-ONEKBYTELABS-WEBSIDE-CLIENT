@@ -133,6 +133,18 @@ export default function Footer() {
            <p className="text-xs text-[#5a4136]/60">
               © {new Date().getFullYear()} OneKByte Labs PVT LTD. All rights reserved.
            </p>
+           <nav aria-label="Legal">
+             <ul className="flex items-center gap-6">
+               <li>
+                 <Link
+                   href="/privacy"
+                   className="text-xs text-[#5a4136]/60 hover:text-[#FF6B00] transition-colors"
+                 >
+                   Privacy Policy
+                 </Link>
+               </li>
+             </ul>
+           </nav>
         </div>
       </div>
     </footer>

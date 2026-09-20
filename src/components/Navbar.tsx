@@ -127,8 +127,9 @@ export default function Navbar() {
           onMouseLeave={() => setIsHovered(false)}
           className={cn("liquid-glass-nav rounded-full items-center gap-1.5 px-4 py-2.5 sm:px-6 sm:py-3.5 pointer-events-auto overflow-hidden group select-none hidden md:flex", isArgus && "is-dark")}
         >
-          {/* Shifting background ambient glare shimmer */}
-          <div className="shimmer-glare rounded-full" />
+          {/* Shifting background ambient glare shimmer — light theme only:
+              the white sweep is too loud on the dark glass */}
+          {!isArgus && <div className="shimmer-glare rounded-full" />}
 
           {/* Ambient colored dispersion spotlight (cursor tracked) */}
           <div
@@ -138,13 +139,16 @@ export default function Navbar() {
             }}
           />
 
-          {/* Intense white highlight spot (cursor tracked) */}
-          <div
-            className="absolute inset-0 rounded-full pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"
-            style={{
-              background: `radial-gradient(90px circle at ${mousePos.x}px ${mousePos.y}px, rgba(255, 255, 255, 0.40) 0%, rgba(255, 255, 255, 0) 80%)`,
-            }}
-          />
+          {/* Intense white highlight spot (cursor tracked) — light theme only:
+              on the dark glass it reads as a white smear behind the links */}
+          {!isArgus && (
+            <div
+              className="absolute inset-0 rounded-full pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"
+              style={{
+                background: `radial-gradient(90px circle at ${mousePos.x}px ${mousePos.y}px, rgba(255, 255, 255, 0.40) 0%, rgba(255, 255, 255, 0) 80%)`,
+              }}
+            />
+          )}
 
           {/* SVG-distorted Backdrop blur distortion layer */}
           <div

@@ -55,12 +55,13 @@ export default function ContactPage() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [apiError, setApiError] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
 
   function handleChange(e) {
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     setApiError(null);
 
@@ -83,9 +84,24 @@ export default function ContactPage() {
       return;
     }
 
-    // Frontend-only site — no backend to persist this to.
-    // Just show a success confirmation to the visitor.
-    setSubmitted(true);
+    setSubmitting(true);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setApiError(data.error || 'Something went wrong. Please try again.');
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setApiError('Unable to reach the server. Please check your connection and try again.');
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -239,12 +255,15 @@ export default function ContactPage() {
 
                     <button
                       type="submit"
-                      className="w-full py-4 bg-[#FF6B00] text-white rounded-xl font-bold text-sm tracking-wide transition-all hover:bg-[#1A1A1A] hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2"
+                      disabled={submitting}
+                      className="w-full py-4 bg-[#FF6B00] text-white rounded-xl font-bold text-sm tracking-wide transition-all hover:bg-[#1A1A1A] hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
                     >
-                      Send Message
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
-                      </svg>
+                      {submitting ? 'Sending…' : 'Send Message'}
+                      {!submitting && (
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                          <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                        </svg>
+                      )}
                     </button>
 
                     <p className="text-xs text-[#5a4136]/60 text-center leading-relaxed">

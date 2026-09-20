@@ -50,7 +50,7 @@ function useFitText(boxRef, textRef) {
     const box = boxRef.current;
     const text = textRef.current;
     if (!box || !text) return;
-    let frame;
+    let frame; 
 
     const fit = () => {
       frame = undefined;
@@ -68,7 +68,7 @@ function useFitText(boxRef, textRef) {
     document.fonts?.ready.then(schedule);
     const observer = new ResizeObserver(schedule);
     observer.observe(box);
-    return () => {
+    return () => {      +
       observer.disconnect();
       if (frame) cancelAnimationFrame(frame);
     };

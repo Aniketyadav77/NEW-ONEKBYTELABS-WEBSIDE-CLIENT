@@ -650,16 +650,6 @@ export default function HomePage() {
         <section className="min-h-[90vh] flex flex-col items-center justify-start px-4 sm:px-6 pt-[14vh] sm:pt-[18vh] pb-16">
           <div className="flex flex-col items-center text-center max-w-5xl w-full">
 
-            <div className="status-chip mb-10 sm:mb-24 fade-up">
-              <span className="relative flex h-2 w-2">
-                <span className="ping-dot absolute inline-flex h-full w-full rounded-full bg-[#FF6B00] opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FF6B00]" />
-              </span>
-              <span className="label-caps text-[#FF6B00]" style={{ fontSize: '10px' }}>
-                Edge Deployment Active
-              </span>
-            </div>
-
             <h1
               className="font-extrabold text-[#1A1A1A] mb-10 leading-[1.06] tracking-tight relative"
               style={{ fontSize: 'clamp(32px, 6vw, 72px)' }}

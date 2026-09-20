@@ -10,6 +10,15 @@
   --color-muted:           #5a4136;
   --color-surface:         #f8f9fa;
 
+  /* Brain scroll section — ivory / amber neumorphic world */
+  --color-ivory:           #F4EFE6;
+  --color-brain-white:     #FFFFFF;
+  --color-brain-shadow:    #D9D4CA;
+  --color-glow-amber:      #F5C56B;
+  /* Neural net reads as neutral data against the warm brain, and
+     has the contrast on white that amber lacked. */
+  --color-neural:          #6B7280;
+
   --font-hanken: var(--font-hanken-grotesk), 'Hanken Grotesk', sans-serif;
   --font-geist:  'Geist', monospace;
 }
@@ -315,6 +324,12 @@ body {
 .fade-up-d3  { animation-delay: 0.30s; }
 .fade-up-d4  { animation-delay: 0.40s; }
 .fade-up-d5  { animation-delay: 0.50s; }
+
+/* ─── Brain scroll hint ──────────────────────────────────── */
+@keyframes brainScrollHint {
+  0%, 100% { opacity: 0.25; transform: scaleY(0.55); transform-origin: top; }
+  50%      { opacity: 1;    transform: scaleY(1);    transform-origin: top; }
+}
 
 /* ─── Custom scrollbar ───────────────────────────────────── */
 ::-webkit-scrollbar              { width: 6px; }
