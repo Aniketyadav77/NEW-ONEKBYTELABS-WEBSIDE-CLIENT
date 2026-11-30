@@ -83,7 +83,6 @@ export default function Footer() {
               {[
                 { label: 'Team', href: '/team' },
                 { label: 'Products', href: '/portfolio' },
-                { label: 'Careers', href: '/careers' },
               ].map((item) => (
                 <li key={item.label}>
                   <Link href={item.href} className="text-sm text-[#5a4136] hover:text-[#FF6B00] transition-colors">

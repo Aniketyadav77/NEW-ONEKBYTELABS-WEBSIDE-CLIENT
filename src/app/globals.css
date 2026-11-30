@@ -386,16 +386,3 @@ img {
     max-width: 100%;
   }
 }
-
-/* ─── Careers page ───────────────────────────────────────── */
-.careers-silver {
-  background: linear-gradient(180deg, #FFFFFF 0%, #D8D5CE 55%, #9C9890 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-@keyframes careers-log {
-  from { opacity: 0; transform: translateX(-6px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
-.careers-log-line { animation: careers-log 0.35s ease-out both; }

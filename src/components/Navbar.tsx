@@ -12,13 +12,12 @@ const navLinks = [
   { href: "/", label: "Home", exact: true },
   { href: "/portfolio", label: "Products", exact: true },
   { href: "/team", label: "Team", exact: true },
-  { href: "/careers", label: "Careers", exact: true },
 ] as const
 
 export default function Navbar() {
   const pathname = usePathname()
-  // The Argus product page and the careers page are dark, so they get the dark glass bar
-  const isArgus = pathname === "/portfolio" || pathname === "/careers"
+  // The Argus product page is dark, so it gets the dark glass bar
+  const isArgus = pathname === "/portfolio"
   const [navHidden, setNavHidden] = useState(false)
 
   // Track mouse coordinates for specular refraction effect
