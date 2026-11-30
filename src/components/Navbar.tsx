@@ -12,12 +12,13 @@ const navLinks = [
   { href: "/", label: "Home", exact: true },
   { href: "/portfolio", label: "Products", exact: true },
   { href: "/team", label: "Team", exact: true },
+  { href: "/careers", label: "Careers", exact: true },
 ] as const
 
 export default function Navbar() {
   const pathname = usePathname()
-  // The Argus product page uses a dark, fixed bar over its full-screen video hero
-  const isArgus = pathname === "/portfolio"
+  // The Argus product page and the careers page are dark, so they get the dark glass bar
+  const isArgus = pathname === "/portfolio" || pathname === "/careers"
   const [navHidden, setNavHidden] = useState(false)
 
   // Track mouse coordinates for specular refraction effect

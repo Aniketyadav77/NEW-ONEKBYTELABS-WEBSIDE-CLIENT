@@ -130,7 +130,7 @@ export const BRAIN_TEAM = [
      alongside them. */
   { order: 1, name: 'Aniket Yadav',     role: 'Co-founder & CEO',               image: '/team/aniket-photo-cutout.png' },
   { order: 2, name: 'Aditya Singh',     role: 'Chief Technical Officer',        image: '/team/aditya-photo-cutout.png' },
-  { order: 3, name: 'Aniket Kag',       role: 'Co-founder & Chief AI Engineer', image: '/team/kag-image-cutout.png' },
+  { order: 3, name: 'Aniket Kag',       role: 'AI Engineer', image: '/team/kag-image-cutout.png' },
   { order: 4, name: 'Sharad Polchkal',  role: 'Founding Engineer',              image: '/team/sharad-image-cutout.png' },
   { order: 5, name: 'Aditya Raj Gupta', role: 'Founding Engineer',              image: '/team/adityaraj-photo-cutout.png' },
 ];
